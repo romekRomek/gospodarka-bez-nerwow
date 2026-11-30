@@ -2,15 +2,15 @@
  "derrick": {
   "pos": [
    {"h": "Porozumienie wokół Iranu mogłoby szybko obniżyć ceny ropy", "hk": "To scenariusz, nie prognoza. Eskalacja podbiłaby ceny w drugą stronę."},
-   {"h": "Brent potaniał o ok. 17% w miesiąc", "hk": "Z ok. 114 USD (27.10) do ok. 95 USD (26.11), ale to wciąż ok. 40% więcej niż w lutym i cena potrafi skoczyć po każdym ataku na tankowce."}
+   {"h": "Brent potaniał o ok. 20% w miesiąc", "hk": "Z ok. 114 USD (27.10) do ok. 91 USD (30.11), ale to wciąż ok. 34% więcej niż w lutym i cena potrafi skoczyć po każdym ataku na tankowce."}
   ],
   "neu": [
-   {"h": "Brent po ok. 95 USD za baryłkę, ok. 40% więcej niż w lutym"},
+   {"h": "Brent po ok. 91 USD za baryłkę, ok. 34% więcej niż w lutym"},
    {"h": "Ropa droższa niż średnio w 2022 r., gdy przekroczyła 100 USD"}
   ],
   "neg": [
-   {"h": "Baryłka ropy droższa niż mieszkanie! Naftowcy liczą na liczydłach, bo kalkulatorom zabrakło zer!", "f": "Brent kosztuje ok. 95 USD za baryłkę. Drogo, ale do ceny mieszkania sporo brakuje."},
-   {"h": "Ropa o 40% droższa niż w lutym! Baryłka zatrudniła ochroniarza i dopiero zastanawia się nad Instagramem!", "f": "Brent jest ok. 40% droższy niż w lutym (68 USD wobec ok. 95 USD). Konta baryłki nie znaleziono."}
+   {"h": "Baryłka ropy droższa niż mieszkanie! Naftowcy liczą na liczydłach, bo kalkulatorom zabrakło zer!", "f": "Brent kosztuje ok. 91 USD za baryłkę. Drogo, ale do ceny mieszkania sporo brakuje."},
+   {"h": "Ropa o 34% droższa niż w lutym! Baryłka zatrudniła ochroniarza i dopiero zastanawia się nad Instagramem!", "f": "Brent jest ok. 34% droższy niż w lutym (68 USD wobec ok. 91 USD). Konta baryłki nie znaleziono."}
   ]
  },
  "gate": {
@@ -31,31 +31,31 @@
    {"h": "Limit cen na stacjach obowiązuje do końca roku", "hk": "Limit łagodzi skok cen, ale nie usuwa przyczyny. Rząd rozważa przedłużenie na 2027 r., a decyzja ma zapaść w połowie grudnia."}
   ],
   "neu": [
-   {"h": "Paliwa droższe o 21,7% r/r (październik, GUS)"},
+   {"h": "Paliwa droższe o 10,1% r/r (listopad, GUS, szybki szacunek)"},
    {"h": "Maksymalna cena diesla: 7,32 zł za litr (24.11)"}
   ],
   "neg": [
-   {"h": "Paliwa drożeją o 22%! Kierowcy przesiadają się na hulajnogi, a hulajnogi na rowery!", "f": "Paliwa podrożały o 21,7% r/r w październiku (GUS), choć w ciągu miesiąca potaniały o 9,7%. Hulajnóg na stacjach nikt nie tankuje."},
+   {"h": "Paliwa drożeją o 10%! Kierowcy przesiadają się na hulajnogi, a hulajnogi na rowery!", "f": "Paliwa podrożały o 10,1% r/r w listopadzie (szybki szacunek GUS), choć w ciągu miesiąca potaniały o 7,6%. Hulajnóg na stacjach nikt nie tankuje."},
    {"h": "Diesel po 7,32 zł! Przy tankowaniu do pełna bank proponuje kredyt hipoteczny!", "f": "Maksymalna cena diesla wynosi 7,32 zł za litr (24.11), a program CPN działa do końca roku. Decyzja o przedłużeniu ma zapaść w połowie grudnia."}
   ]
  },
  "shop": {
   "pos": [
-   {"h": "Inflacja spadła do 3,5%, niżej niż we wrześniu", "hk": "We wrześniu było 4,1%. To głównie efekt tańszych paliw w programie CPN, a nośniki energii drożeją o 6,1%."},
-   {"h": "Żywność tanieje: ceny spadają o 0,1% r/r", "hk": "Paliwa wciąż drożeją o 21,7% r/r, choć w październiku potaniały o 9,7% m/m."}
+   {"h": "Inflacja spadła do 3,1%, niżej niż miesiąc wcześniej", "hk": "Miesiąc wcześniej było 3,5%. To głównie efekt tańszych paliw (−7,6% m/m), a energia elektryczna, gaz i inne paliwa drożeją o 6,5%."},
+   {"h": "Żywność drożeje wolno: +0,3% r/r", "hk": "Paliwa wciąż drożeją o 10,1% r/r, choć w listopadzie potaniały o 7,6% m/m."}
   ],
   "neu": [
-   {"h": "Inflacja w październiku: 3,5% (we wrześniu 4,1%). Cel NBP to 2,5% ±1 pp."},
+   {"h": "Inflacja w listopadzie: 3,1% (w październiku 3,5%). Cel NBP to 2,5% ±1 pp."},
    {"h": "Nośniki energii drożeją o 6,1% r/r"}
   ],
   "neg": [
-   {"h": "Inflacja wciąż hula! Ceny zmieniają się, zanim dojdziesz do kasy!", "f": "Inflacja wynosi 3,5% w skali roku, a miesiąc do miesiąca ceny spadły o 0,4%. Ceny zmieniają się w ciągu miesięcy, nie w drodze do kasy."},
+   {"h": "Inflacja wciąż hula! Ceny zmieniają się, zanim dojdziesz do kasy!", "f": "Inflacja wynosi 3,1% w skali roku, a miesiąc do miesiąca ceny spadły o 0,2%. Ceny zmieniają się w ciągu miesięcy, nie w drodze do kasy."},
    {"h": "Prąd droższy niż złoto! Żarówki świecą z oszczędności!", "f": "Nośniki energii (prąd, gaz, opał, ciepło) drożeją o 6,1% r/r (październik). Złota i żarówek w tym zestawieniu nie ma."}
   ]
  },
  "bank": {
   "pos": [
-   {"h": "Stopa NBP o 0,5 pp niżej niż rok temu", "hk": "Inflacja wzrosła w tym czasie do 3,5% (we wrześniu było 4,1%), więc realnie stopa jest tuż nad zerem."}
+   {"h": "Stopa NBP o 0,5 pp niżej niż rok temu", "hk": "Inflacja wzrosła w tym czasie do 3,1% (w październiku było 3,5%), więc realnie stopa jest ok. 0,65 pp nad inflacją."}
   ],
   "neu": [
    {"h": "RPP 4.11 zostawiła stopę referencyjną na 3,75%"},
@@ -63,7 +63,7 @@
   ],
   "neg": [
    {"h": "Stopy procentowe zaraz wystrzelą w kosmos! NASA prosi RPP o rozkład lotów!", "f": "Stopa wynosi 3,75% od marca, a RPP 4.11 jej nie zmieniła. Część analityków nie wyklucza podwyżki na początku 2027 r."},
-   {"h": "Realna stopa ledwo nad zerem! Bank płaci Ci odsetki tak, jakby sam się ich wstydził!", "f": "Realna stopa to ok. +0,25 pp, bo inflacja (3,5%) jest niższa niż stopa NBP (3,75%). Odsetki są, tylko niewiele większe od wzrostu cen."}
+   {"h": "Realna stopa ledwo nad zerem! Bank płaci Ci odsetki tak, jakby sam się ich wstydził!", "f": "Realna stopa to ok. +0,65 pp, bo inflacja (3,1%) jest niższa niż stopa NBP (3,75%). Odsetki są, tylko niewiele większe od wzrostu cen."}
   ]
  },
  "worker": {
@@ -71,12 +71,12 @@
    {"h": "Pensje rosną szybciej niż ceny: realnie +2,4%", "hk": "Zatrudnienie w firmach spada o 0,7% r/r, a październikową pensję podbiły kwartalne premie."}
   ],
   "neu": [
-   {"h": "Płace nominalnie +6,1% (9 405 zł), inflacja 3,5%"},
+   {"h": "Płace nominalnie +6,1% (9 405 zł), inflacja 3,5% (październik)"},
    {"h": "Bezrobocie rejestrowane: 5,8%"}
   ],
   "neg": [
    {"h": "Zatrudnienie spada! Biura pustoszeją, a ksero samo chodzi na spotkania!", "f": "Zatrudnienie w firmach spada o 0,7% r/r, a bezrobocie rejestrowane wynosi 5,8% (wstępnie)."},
-   {"h": "Pensja goni ceny! Kibice zasnęli, nikt nie wie, kto prowadzi!", "f": "Prowadzi pensja: płace rosną o 6,1%, ceny o 3,5%, czyli realnie ok. +2,4%."}
+   {"h": "Pensja goni ceny! Kibice zasnęli, nikt nie wie, kto prowadzi!", "f": "Prowadzi pensja: w październiku płace rosły o 6,1%, ceny o 3,5%, czyli realnie ok. +2,4%."}
   ]
  },
  "debt": {
@@ -95,7 +95,7 @@
  "tree": {
   "pos": [
    {"h": "WIG20 pobił rekord: 4 320 pkt (13.11)", "hk": "Rekord ciągnęły głównie banki i energetyka, a 20.11 indeks stracił 4,5%."},
-   {"h": "WIG20 od początku roku ok. +31%", "hk": "Po zamknięciu 23.11 (4 171 pkt). Wzrost giełdy nie oznacza wyższych pensji."}
+   {"h": "WIG20 od początku roku ok. +28%", "hk": "Po zamknięciu 27.11 (4 090 pkt). Wzrost giełdy nie oznacza wyższych pensji."}
   ],
   "neu": [
    {"h": "Banki i energetyka ciągną indeks, małe spółki zostają w tyle"},
@@ -116,7 +116,7 @@
   ],
   "neg": [
    {"h": "Wzrost zwalnia! Gospodarka zjeżdża z autostrady na polną drogę!", "f": "MFW prognozuje 3,4% w 2026 r. i 2,5% w 2027 r. To wolniej, ale wciąż wzrost, nie cofanie się."},
-   {"h": "Konsumpcja ledwo dyszy! Polacy kupują już tylko powietrze, i to na raty!", "f": "Konsumpcja prywatna rosła o 2,8% (II kwartał), wolniej niż inwestycje (8,4%). Sprzedaż detaliczna w październiku wzrosła o 3,5% r/r."}
+   {"h": "Konsumpcja ledwo dyszy! Polacy kupują już tylko powietrze, i to na raty!", "f": "Konsumpcja prywatna rosła o 2,7% (III kwartał), wolniej niż inwestycje (8,3%). Sprzedaż detaliczna w październiku wzrosła o 3,5% r/r."}
   ]
  },
  "west": {

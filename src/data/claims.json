@@ -7,8 +7,8 @@
    "node": "derrick",
    "field": "m",
    "indicator": "Brent (kontrakt ICE), cena",
-   "period": "2026-11-26",
-   "value": 95,
+   "period": "2026-11-30",
+   "value": 91,
    "unit": "USD/bbl",
    "src": [
     "tradingeconomics-brent"
@@ -17,7 +17,7 @@
    "kind": "market",
    "approx": true,
    "tol": 1.5,
-   "snapshot": "docs/evidence/2026-11-26-brent-tradingeconomics.json"
+   "snapshot": "docs/evidence/2026-11-30-brent-tradingeconomics.json"
   },
   {
    "id": "derrick-mc-2",
@@ -38,15 +38,15 @@
    "node": "derrick",
    "field": "mc",
    "indicator": "Brent, zmiana względem 27.10",
-   "period": "2026-11-26",
-   "value": -17,
+   "period": "2026-11-30",
+   "value": -20,
    "unit": "%",
    "src": [],
    "anchor": "",
    "kind": "calculation",
    "approx": true,
    "formula": {
-    "a": 95,
+    "a": 91.4,
     "b": 114,
     "tol": 2.0
    }
@@ -69,44 +69,44 @@
    "id": "pump-m-1",
    "node": "pump",
    "field": "m",
-   "indicator": "Ceny paliw do prywatnych środków transportu, r/r",
-   "period": "2026-10",
-   "value": 21.7,
+   "indicator": "Ceny paliw do prywatnych środków transportu, r/r (szybki szacunek)",
+   "period": "2026-11",
+   "value": 10.1,
    "unit": "%",
    "src": [
-    "gus-cpi-2026-10",
-    "finwire-inflacja-cpi-pazdziernik"
+    "gus-cpi-flash-2026-11"
    ],
-   "anchor": "paliw",
-   "kind": "measurement"
+   "anchor": "Paliwa i smary",
+   "kind": "estimate",
+   "snapshot": "docs/evidence/2026-11-30-cpi-gus-pdf.json",
+   "index": true
   },
   {
    "id": "shop-m-1",
    "node": "shop",
    "field": "m",
-   "indicator": "Inflacja CPI, r/r",
-   "period": "2026-10",
-   "value": 3.5,
+   "indicator": "Inflacja CPI, r/r (szybki szacunek)",
+   "period": "2026-11",
+   "value": 3.1,
    "unit": "%",
    "src": [
-    "gus-cpi-2026-10",
-    "finwire-inflacja-cpi-pazdziernik"
+    "gus-cpi-flash-2026-11"
    ],
-   "anchor": "3,5",
-   "kind": "measurement"
+   "anchor": "3,1",
+   "kind": "estimate"
   },
   {
    "id": "shop-mc-2",
    "node": "shop",
    "field": "mc",
    "indicator": "Inflacja CPI, r/r",
-   "period": "2026-09",
-   "value": 4.1,
+   "period": "2026-10",
+   "value": 3.5,
    "unit": "%",
    "src": [
-    "finwire-inflacja-cpi-wrzesien"
+    "gus-cpi-2026-10"
    ],
-   "anchor": "4,1",
+   "anchor": "3,5",
    "kind": "measurement"
   },
   {
@@ -204,16 +204,17 @@
    "node": "tree",
    "field": "m",
    "indicator": "WIG20, zamknięcie",
-   "period": "2026-11-23",
-   "value": 4171,
+   "period": "2026-11-27",
+   "value": 4090,
    "unit": "pkt",
    "src": [
-    "wnp-wig20-zamkniecie-23-11"
+    "biznesradar-wig20"
    ],
-   "anchor": "4170,92",
+   "anchor": "4090.19",
    "kind": "market",
    "approx": true,
-   "note": "Źródło podaje 4170,92 pkt."
+   "note": "Źródło podaje 4090,19 pkt.",
+   "snapshot": "docs/evidence/2026-11-30-wig20-biznesradar.json"
   },
   {
    "id": "tree-mc-2",
@@ -234,28 +235,35 @@
    "node": "tree",
    "field": "mc",
    "indicator": "WIG20, zmiana od początku roku",
-   "period": "2026-11-23",
-   "value": 31,
+   "period": "2026-11-27",
+   "value": 28,
    "unit": "%",
-   "src": [],
-   "anchor": "",
+   "src": [
+    "biznesradar-wig20"
+   ],
+   "anchor": "3184.02",
    "kind": "calculation",
    "approx": true,
-   "note": "Brak źródła w src dla wartości początkowej."
+   "note": "Wartość początkowa: zamknięcie 30.12.2025 (3184,02 pkt) ze strony źródła.",
+   "formula": {
+    "a": 4090.19,
+    "b": 3184.02,
+    "tol": 1.0
+   },
+   "snapshot": "docs/evidence/2026-11-30-wig20-biznesradar.json"
   },
   {
    "id": "sun-m-1",
    "node": "sun",
    "field": "m",
-   "indicator": "PKB Polski, r/r, szybki szacunek",
+   "indicator": "PKB Polski, r/r, wstępny szacunek",
    "period": "2026-Q3",
    "value": 3.5,
    "unit": "%",
    "src": [
-    "gus-pkb-szybki-szacunek-2026-q3",
-    "finwire-pkb-iii-kwartal-szybki-szacunek"
+    "gus-pkb-wstepny-2026-q3"
    ],
-   "anchor": "3,5",
+   "anchor": "3,5%",
    "kind": "estimate"
   },
   {
@@ -266,10 +274,14 @@
    "period": "2026-Q2",
    "value": 4.1,
    "unit": "%",
-   "src": [],
-   "anchor": "4,1",
+   "src": [
+    "gus-pkb-wstepny-2026-q3"
+   ],
+   "anchor": "Dynamika realnego PKB",
    "kind": "measurement",
-   "note": "Notatka w sources.json: wartości 4,1% nie ma na stronach GUS szybkiego szacunku; changelog podaje 3,9%."
+   "note": "Wskaźnik 104,1 (wzrost 4,1%) jest w tabeli PDF GUS z 30.11, nie w tekście strony.",
+   "snapshot": "docs/evidence/2026-11-30-pkb-gus-pdf.json",
+   "index": true
   },
   {
    "id": "west-m-1",
@@ -425,20 +437,6 @@
     "infor-harmonogram-rpp-2026"
    ],
    "anchor": "grudzień 1-2",
-   "kind": "measurement"
-  },
-  {
-   "id": "gus-pkb-30-11",
-   "node": "sun",
-   "field": "soon",
-   "indicator": "GUS: pierwszy regularny szacunek PKB za III kwartał 2026",
-   "period": "2026-11-30",
-   "value": "termin",
-   "unit": "data",
-   "src": [
-    "analizy-pkb-iii-kwartal-2026"
-   ],
-   "anchor": "na 30 listopada",
    "kind": "measurement"
   },
   {
@@ -607,20 +605,6 @@
     "eurostat-glossary-flash"
    ],
    "anchor": "normally calculated on the basis of a statistical or econometric model",
-   "kind": "measurement"
-  },
-  {
-   "id": "aff-gus-revised",
-   "node": "sun",
-   "field": "soon",
-   "indicator": "Dane wstępne mogą zostać zrewidowane",
-   "period": "2026-11-25",
-   "value": "mechanizm",
-   "unit": "tekst",
-   "src": [
-    "analizy-pkb-iii-kwartal-2026"
-   ],
-   "anchor": "zrewidowane",
    "kind": "measurement"
   }
  ],

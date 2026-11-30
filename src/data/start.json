@@ -18,10 +18,10 @@
   {
    "topic": "Inflacja CPI",
    "node": "shop",
-   "fact": "3,5% w październiku r/r, we wrześniu 4,1%. Cel NBP: 2,5% ±1 pp.",
+   "fact": "3,1% w listopadzie r/r (szybki szacunek), w październiku 3,5%. Cel NBP: 2,5% ±1 pp.",
    "a": {
-    "h": "Inflacja hamuje: 3,5% zamiast 4,1%!",
-    "accent": "spadek z 4,1%",
+    "h": "Inflacja hamuje: 3,1% zamiast 3,5%!",
+    "accent": "spadek z 3,5%",
     "emotion": "ulgę"
    },
    "b": {
@@ -34,14 +34,14 @@
   {
    "topic": "Ropa Brent",
    "node": "derrick",
-   "fact": "ok. 95 USD: ok. 19 USD mniej niż 27.10 (114 USD) i ok. 27 USD więcej niż w lutym (68 USD).",
+   "fact": "ok. 91 USD: ok. 23 USD mniej niż 27.10 (114 USD) i ok. 23 USD więcej niż w lutym (68 USD).",
    "a": {
-    "h": "Ropa tanieje o ok. 19 USD w niecały miesiąc!",
+    "h": "Ropa tanieje o ok. 23 USD w niecały miesiąc!",
     "accent": "spadek od 27.10",
     "emotion": "ulgę"
    },
    "b": {
-    "h": "Ropa wciąż o ok. 27 USD droższa niż w lutym",
+    "h": "Ropa wciąż o ok. 23 USD droższa niż w lutym",
     "accent": "wzrost od lutego",
     "emotion": "niepokój"
    },

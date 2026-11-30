@@ -960,7 +960,7 @@
     "steps.json",
     "template"
    ],
-   "note": "Wzrost +3,5% potwierdzony w tekście strony. Wartość z II kwartału (+4,1%) nie występuje w tekście tej strony ani stron szacunków II kwartału, do wyjaśnienia."
+   "note": "Wzrost +3,5% potwierdzony w tekście strony. Wartość II kwartału (+4,1%, wskaźnik 104,1) jest w tabeli PDF wstępnego szacunku z 30.11 (docs/evidence/2026-11-30-pkb-gus-pdf.json), nie w tekście tej strony."
   },
   {
    "id": "eia-brent-spot",
@@ -1140,13 +1140,13 @@
    "reviewed": false,
    "fetch": "page",
    "cadence": "dzienny",
-   "checked": "2026-11-25",
+   "checked": "2026-11-30",
    "cites": null,
    "where": [
     "steps.json",
     "charts.json"
    ],
-   "note": "Strona zmienia się codziennie (pokazuje ostatnie notowanie). Dowód z 25.11.2026 (24.11: 90,99 USD, +1,81% d/d) w docs/evidence/2026-11-25-brent-tradingeconomics.json."
+   "note": "Strona zmienia się codziennie (pokazuje ostatnie notowanie). Dowody: docs/evidence/2026-11-25-brent-tradingeconomics.json (24.11: 90,99 USD), 2026-11-26-... (26.11: 94,94 USD), 2026-11-30-... (30.11: 91,44 USD). Na stronie jest też starszy tekst „29 listopada: 95,09 USD”, sprzeczny z notowaniem bieżącym."
   },
   {
    "id": "ecb-kalendarz-posiedzen",
@@ -1387,6 +1387,64 @@
    "where": [
     "method"
    ]
+  },
+  {
+   "id": "gus-cpi-flash-2026-11",
+   "name": "GUS: szybki szacunek wskaźnika cen towarów i usług konsumpcyjnych w listopadzie 2026 r.",
+   "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,21,47.html",
+   "org": "GUS",
+   "kind": "urząd statystyczny",
+   "tier": 1,
+   "tier_basis": "draft",
+   "reviewed": false,
+   "fetch": "page",
+   "cadence": "miesięczny",
+   "checked": "2026-11-30",
+   "cites": null,
+   "where": [
+    "steps.json",
+    "template"
+   ],
+   "note": "Komunikat z 30.11.2026: CPI +3,1% r/r, −0,2% m/m. Rozbicie (paliwa +10,1% r/r, −7,6% m/m; energia elektryczna, gaz i inne paliwa +6,5%; żywność +0,3%) jest w tabeli PDF (docs/evidence/2026-11-30-cpi-gus-pdf.json). Szybki szacunek jest wstępny."
+  },
+  {
+   "id": "gus-pkb-wstepny-2026-q3",
+   "name": "GUS: wstępny szacunek produktu krajowego brutto w 3 kwartale 2026 r.",
+   "url": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-,3,97.html",
+   "org": "GUS",
+   "kind": "urząd statystyczny",
+   "tier": 1,
+   "tier_basis": "draft",
+   "reviewed": false,
+   "fetch": "page",
+   "cadence": "kwartalny",
+   "checked": "2026-11-30",
+   "cites": null,
+   "where": [
+    "steps.json",
+    "template"
+   ],
+   "note": "Komunikat z 30.11.2026: PKB +3,5% r/r (bez zmian wobec szybkiego szacunku z 13.11), +0,8% k/k i +3,6% r/r po wyrównaniu sezonowym. Struktura popytu w PDF (docs/evidence/2026-11-30-pkb-gus-pdf.json)."
+  },
+  {
+   "id": "biznesradar-wig20",
+   "name": "BiznesRadar: notowania WIG20",
+   "url": "https://www.biznesradar.pl/notowania/WIG20",
+   "org": "BiznesRadar",
+   "kind": "agregator notowań",
+   "tier": 3,
+   "tier_basis": "draft",
+   "reviewed": false,
+   "fetch": "page",
+   "cadence": "dzienny",
+   "checked": "2026-11-30",
+   "cites": null,
+   "where": [
+    "steps.json",
+    "charts.json",
+    "template"
+   ],
+   "note": "Strona zmienia się na bieżąco; dowód z 30.11.2026: docs/evidence/2026-11-30-wig20-biznesradar.json (zamknięcie 27.11: 4090,19 pkt). Agregator, do zastąpienia danymi GPW."
   }
  ]
 }

@@ -205,9 +205,10 @@ class MockExamples(unittest.TestCase):
     """Przykłady z makiet (docs/design/mockups/build.py)."""
 
     def test_brent_is_medium(self):
-        # Źródła poziomu 2, cena rynkowa, małe różnice między miarami, cena z 23-24.11.
+        # Źródła poziomu 2, cena rynkowa, małe różnice między miarami, cena sprzed 2 dni (względem ostatniej aktualizacji).
+
         sources = {'agencja': src('agencja', 2, 'dzienny')}
-        n = {'id': 'derrick', 'src': ['agencja'], 'conf': {'asof': '2026-11-23', 'kind': 'market', 'agree': 'small'}}
+        n = {'id': 'derrick', 'src': ['agencja'], 'conf': {'asof': iso(2), 'kind': 'market', 'agree': 'small'}}
         r = C.compute_node(n, sources, TODAY)
         self.assertEqual(states(r), ['mid', 'ok', 'mid', 'mid'])
         self.assertEqual((r['level'], r['label']), ('mid', 'Średnia'))

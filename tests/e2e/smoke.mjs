@@ -171,6 +171,25 @@ async function runScenario(browser, base, width, theme, { functional }) {
       china: [...document.querySelectorAll('#tab-cal .calu')].some(e => /handlu zagranicznym/.test(e.textContent) && /Chiny/.test(e.textContent)),
     }));
     check(cal.days.length >= 5, 'Kalendarz: są dni z datą w oknie 30 dni', 'jest: ' + cal.days.length);
+    // wydarzenia, które minęły, zostają w „Minęło” z kontekstem i wynikiem (do porównania z rzeczywistymi danymi)
+    await page.evaluate(() => window.calRender('2026-12-01'));
+    const past = await page.evaluate(() => {
+      const d = document.querySelector('#tab-cal .calpast');
+      return {
+        has: !!d, days: d ? [...d.querySelectorAll('.calday h3')].map(e => e.textContent) : [],
+        res: d ? d.querySelectorAll('.calres').length : 0, noRes: d ? d.querySelectorAll('.calnores').length : 0,
+        resLinks: d ? [...d.querySelectorAll('.calres')].filter(r => r.parentElement.querySelector('.calmeta a[href^="http"]') && /Wynik:/.test(r.parentElement.textContent)).length : 0,
+        ctx: d ? [...d.querySelectorAll('.calaff')].every(e => /Na co miało wpłynąć/.test(e.textContent)) : false,
+        upcomingHasPast: [...document.querySelectorAll('#tab-cal .cal:not(.calpast .cal) .calday h3')].some(e => /30 listopada/.test(e.textContent)),
+      };
+    });
+    check(past.has && past.days.some(d => d.includes('30 listopada')) && past.res >= 2 && past.noRes === 0, 'Kalendarz: minione wydarzenia (30.11) są w „Minęło” z wynikiem', JSON.stringify(past));
+    check(past.resLinks === past.res && past.ctx, 'Kalendarz: minione wydarzenia mają „Na co miało wpłynąć” i link do źródła wyniku', JSON.stringify(past));
+    check(!past.upcomingHasPast, 'Kalendarz: minionych wydarzeń nie ma wśród nadchodzących');
+    await page.evaluate(() => window.calRender('2026-12-03'));
+    const noRes = await page.evaluate(() => ({ n: document.querySelectorAll('#tab-cal .calpast .calnores').length, txt: (document.querySelector('#tab-cal .calpast .calnores') || {}).textContent || '' }));
+    check(noRes.n >= 1 && /Wynik jeszcze nie opisany/.test(noRes.txt), 'Kalendarz: minione wydarzenie bez wyniku jest oznaczone wprost („Wynik jeszcze nie opisany”)', JSON.stringify(noRes));
+    await page.evaluate(() => window.calRender('2026-11-25'));
     check(cal.days[0].includes('30 listopada') && cal.days.some(d => d.includes('16–17 grudnia')), 'Kalendarz: GUS 30.11 na początku, EBC 16–17.12 w oknie', cal.days.join(' | '));
     check(cal.noSrc === 0 && cal.tiers, 'Kalendarz: każde wydarzenie ma link do źródła i oznaczenie poziomu (pierwotne/wtórne)', 'bez linku: ' + cal.noSrc);
     check(cal.und >= 12 && cal.kinds >= 3, 'Kalendarz: wpisy bez konkretnej daty w rodzajach (≥ 12 wpisów, ≥ 3 rodzaje)', 'wpisy: ' + cal.und + ', rodzaje: ' + cal.kinds);

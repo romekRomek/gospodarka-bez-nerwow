@@ -20,6 +20,12 @@ Najnowsze na górze. Agent czyta ten plik przed propozycją zmiany i nie wraca d
 |---|---|---|---|
 | D35 | W `analytics.json` wpisany `site: "woodshedsomali"` (konto GoatCounter właściciela). Skrypt `gc.zgo.at/count.js` ładuje się tylko przy skonfigurowanej witrynie i braku sprzeciwu (DNT, `#nietrack`); zasady i lista zdarzeń w `docs/analytics.md`. Test dymny podmienia skrypt i sygnały atrapą (offline) i sprawdza adres konta oraz to, że zdarzenia mają same nazwy, bez adresów i parametrów. | Właściciel podał kod witryny (30.11.2026) po przygotowaniu pomiarów w D28. | Po wdrożeniu odsłony i zdarzenia widać na pulpicie `woodshedsomali.goatcounter.com`. Do ręcznej weryfikacji po wdrożeniu: pojawia się odsłona i zdarzenia po kliknięciu zakładek. Małe liczby (poniżej ok. 30 wizyt) nie dają wniosków. |
 
+## 30.11.2026: D34, aktualizacja danych z 30.11 i minione wydarzenia w kalendarzu
+
+| # | Decyzja | Powód | Skutek |
+|---|---|---|---|
+| D34 | (1) **Aktualizacja z 30.11:** inflacja CPI za listopad 3,1% r/r i −0,2% m/m (GUS, szybki szacunek), paliwa +10,1% r/r, PKB III kw. potwierdzony na +3,5% ze strukturą popytu (GUS, 30.11), Brent ok. 91 USD (Trading Economics, 30.11), WIG20 4 090 pkt (zamknięcie 27.11, BiznesRadar). Liczby GUS z tabel PDF mają dowody w `docs/evidence/2026-11-30-*.json`. (2) **Minione wydarzenia zostają w kalendarzu** (sekcja „Minęło”, 60 dni) z `affects` i `result` + `result_src`; minione bez wyniku to ostrzeżenie i widoczny napis. (3) `verify_claims.py` rozumie `index: true` (twierdzenie to zmiana w %, źródło podaje wskaźnik, np. 110,1 przy +10,1%). (4) Testy zależne od daty (`test_brent_is_medium`) liczą wiek danych względem ostatniej aktualizacji. | Cykl aktualizacji (R1) i prośba właściciela: wydarzenia, które minęły, mają zostać z kontekstem, żeby sprawdzać je z rzeczywistymi danymi. **Sprzeczność w źródle:** Trading Economics zawiera starszy tekst „29 listopada: 95,09 USD”, sprzeczny z notowaniem bieżącym (91,4) i opisem rynku; przyjęto notowanie bieżące. **Wyszukiwarka podała inflację 4,7%, co okazało się błędne** (pierwotny odczyt GUS: 3,1%); liczby bierzemy tylko ze stron źródeł. | Strona spójna z danymi z 30.11; kalendarz zachowuje historię i miejsce na wynik. WIG20 i Brent mają pewność „średnia” (agregatory poziomu 3). Do decyzji właściciela: czy zastąpić BiznesRadar danymi GPW, gdy dostępne maszynowo. |
+
 ## 26.11.2026: D33, mapa na telefonie startuje od prawej
 
 | # | Decyzja | Powód | Skutek |

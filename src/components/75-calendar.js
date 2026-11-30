@@ -1,9 +1,10 @@
 /* Komponent: Kalendarz „Najbliższe 30 dni” (CalendarList). Wydarzenia z soon.events (steps.json) z konkretną datą, w kolejności dat,
    z opisem „na co może wpłynąć” (affects) i źródłami terminu oraz mechanizmu (DATA.evsrc). Wydarzenia bez konkretnej daty osobno,
-   w czterech rodzajach. Termin czytamy z tego samego pola `when` co w węzłach. */
+   w czterech rodzajach. Termin czytamy z tego samego pola `when` co w węzłach. Wydarzenia, które minęły (do PAST_DAYS dni wstecz), zostają
+   w sekcji „Minęło” z tym, na co miały wpłynąć, i z wynikiem (result, result_src), żeby można je było porównać z rzeczywistymi danymi. */
 (function(){
   var root=document.getElementById('tab-cal');if(!root)return;
-  var YEAR=LAST&&LAST.label?parseInt(LAST.label.slice(-4),10):new Date().getFullYear(),WIN=30;
+  var YEAR=LAST&&LAST.label?parseInt(LAST.label.slice(-4),10):new Date().getFullYear(),WIN=30,PAST_DAYS=60;
   var DOW=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
   var MON=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
   /* rodzaje wydarzeń bez konkretnej daty: [początek pola `when`, tytuł, wyjaśnienie] */
@@ -22,6 +23,7 @@
       var p=parseWhen(e.when),box=p?dated:und,k=e.when+'|'+(p&&e.src&&e.src[0]?e.src[0]:norm(e.text)),it=box[k];
       if(!it)it=box[k]={when:e.when,text:e.text,src:e.src||[],nodes:[],start:p&&p.start,end:p&&p.end};
       if(!it.affects&&e.affects){it.affects=e.affects;it.affSrc=e.affects_src||[];}
+      if(!it.result&&e.result){it.result=e.result;it.resSrc=e.result_src||[];}
       if(it.nodes.indexOf(s.t)<0)it.nodes.push(s.t);
     });});
     return{dated:Object.keys(dated).map(function(k){return dated[k];}),und:Object.keys(und).map(function(k){return und[k];})};
@@ -40,14 +42,17 @@
   function srcLink(prefix,id){var s=(DATA.evsrc||{})[id];if(!s)return null;
     return h('span',null,[prefix+': ',h('a',null,s.name,{href:s.url,target:'_blank',rel:'noopener'}),' ('+(s.tier===1?'źródło pierwotne':'źródło wtórne')+')']);}
   function join(list){return list.filter(Boolean).map(function(m,i){return i?[' · ',m]:m;}).reduce(function(a,b){return a.concat(b);},[]);}
-  function eventEl(it){
+  function ago(it,today){var n=Math.round((today-it.end)/86400000);return n===1?'wczoraj':n+' dni temu';}
+  function eventEl(it,past){
     var meta=[];
     if(it.nodes.length)meta.push(h('span',null,'Dotyczy: '+it.nodes.join(', ')));
     it.src.forEach(function(id){meta.push(srcLink('Termin',id));});
     if(!it.src.length)meta.push(h('span',null,'Termin bez źródła w rejestrze'));
     (it.affSrc||[]).forEach(function(id){meta.push(srcLink('Mechanizm',id));});
-    return h('div','calev',[h('p',null,it.text),
-      it.affects?h('p','calaff',[h('b',null,'Na co może wpłynąć: '),it.affects]):null,
+    if(past)(it.resSrc||[]).forEach(function(id){meta.push(srcLink('Wynik',id));});
+    return h('div','calev'+(past?' calpastev':''),[h('p',null,it.text),
+      it.affects?h('p','calaff',[h('b',null,past?'Na co miało wpłynąć: ':'Na co może wpłynąć: '),it.affects]):null,
+      past?(it.result?h('p','calres',[h('b',null,'Co pokazały dane: '),it.result]):h('p','calres calnores','Wynik jeszcze nie opisany. Do sprawdzenia z danymi po publikacji.')):null,
       h('div','calmeta',join(meta))]);
   }
   function undEl(it){
@@ -65,6 +70,14 @@
         return h('article','card calday',[h('div','calh',[h('h3',null,label(g.first)),h('span','rel',rel(g.first,today))])].concat(g.items.map(eventEl)));})));
     }else{
       kids.push(h('p','card calempty','W naszych danych nie ma wydarzeń z konkretną datą w najbliższych '+WIN+' dniach. Kalendarz uzupełniamy przy każdej aktualizacji danych (ostatnia: '+(LAST?LAST.label:'brak')+').'));
+    }
+    var pastList=c.dated.filter(function(it){return it.end<today&&it.end>=new Date(today.getFullYear(),today.getMonth(),today.getDate()-PAST_DAYS);}).sort(function(a,b){return b.start-a.start||b.end-a.end;});
+    if(pastList.length){
+      var pg=[],pi={};
+      pastList.forEach(function(it){var k=it.start.getTime()+'-'+it.end.getTime();if(!pi[k]){pi[k]={first:it,items:[]};pg.push(pi[k]);}pi[k].items.push(it);});
+      kids.push(h('details','card calpast',[h('summary',null,'Minęło w ostatnich '+PAST_DAYS+' dniach ('+pastList.length+')'),
+        h('p','cgs','Wydarzenia, które już się odbyły. Zostają tu z tym, na co miały wpłynąć, i z wynikiem, żeby można było porównać to z rzeczywistymi danymi.'),
+        h('div','cal',pg.map(function(g){return h('article','card calday',[h('div','calh',[h('h3',null,label(g.first)),h('span','rel',ago(g.first,today))])].concat(g.items.map(function(it){return eventEl(it,true);})));}))],{open:'open'}));
     }
     if(c.und.length){
       var by={},order=[];
