@@ -127,3 +127,17 @@ PLAYWRIGHT_BROWSERS_PATH=.pw-browsers node prof-click2.mjs
 To pomiar **względny**: komputer jest szybszy niż telefon, więc liczy się porównanie wariantów, a nie wartość bezwzględna. Lekka zakładka Start daje w tym środowisku ok. 30 klatek/s (limit), a wdrażana mapa tyle samo. W CI działa krok `perf-webkit` (na razie nieblokujący). **Każda zmiana grafiki mapy, filtrów lub animacji wymaga tego pomiaru.**
 
 Pokazanie zakładki Mapa (od kliknięcia do trzeciej klatki, iPhone w WebKit): `MAX_MS=400 PLAYWRIGHT_BROWSERS_PATH=.pw-browsers node perf-tab.mjs`. Krok CI w `perf-webkit`. Test dymny sprawdza też, że na małym ekranie żaden element mapy nie ma filtra CSS.
+
+### Pozostałe skrypty w `tests/e2e/`
+
+| Skrypt | Do czego | Uruchomienie |
+|---|---|---|
+| `smoke.mjs` | Test dymny (Chromium): zakładki, mapa i jej dwie warstwy, tryb lekki, zależności, odznaczanie i zamykanie okien, kalendarz (także minione wydarzenia), słownik, pomiary (atrapa GoatCounter), układ w 4 szerokościach i 2 motywach | `npm --prefix tests/e2e test` |
+| `perf-webkit.mjs` | Płynność mapy w WebKit (klatki na sekundę), strażnik w CI | `npm run perf` |
+| `perf-tab.mjs` | **Czas pokazania zakładki Mapa** w WebKit (iPhone), mediana z 5 prób, próg `MAX_MS` (CI: 800 ms, lokalnie ok. 80 ms) | `npm run perf-tab` |
+| `prof-click2.mjs` | Koszt kliknięcia węzła i izolacja przyczyn | `node prof-click2.mjs` |
+| `prod-check.mjs` | **Sprawdzenie produkcji** w prawdziwej sieci (WebKit iPhone i Chromium): data danych, zakładki, 13 węzłów, zgodność warstw mapy, odznaczanie, okna, minione wydarzenia, żądania GoatCounter, błędy w konsoli | `npm run prod` (po każdym wdrożeniu) |
+| `shot-webkit.mjs`, `shot-route.mjs` | Zrzuty mapy w WebKit (przy kilku położeniach przewinięcia) do oglądu | `node shot-route.mjs <katalog>` |
+
+**Co ten zestaw już wykrył (lekcje):** (1) test w Chromium nie widział, że mapa zawiesza Safari: dodane pomiary w WebKit; (2) filtry CSS (`drop-shadow`, `url(#rough)`) działały mimo „trybu lekkiego”, bo wyłączał on tylko atrybut `filter`: dodane sprawdzenie obliczonego stylu i `perf-tab`; (3) nakładka mapy miała pół szerokości podstawy na telefonie: dodane porównanie rozmiaru i położenia warstw; (4) test zależny od daty (`test_brent_is_medium`) padł, gdy dane się zestarzały: testy liczą wiek danych względem ostatniej aktualizacji. **Zasada:** zmiana mapy, filtrów lub animacji wymaga pomiaru w WebKit i zrzutu w ciemnym motywie na wąskim ekranie, nie tylko testu w Chromium.
+

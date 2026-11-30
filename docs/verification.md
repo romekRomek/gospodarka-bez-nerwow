@@ -122,3 +122,16 @@ W Claude Code w katalogu repozytorium: `claude` i polecenie, np. „Użyj agenta
 - Nie pobiera źródeł ani nie sprawdza linków (wymaga sieci; `verify_claims.py` i `validate.py --links` uruchamia się osobno).
 - Nie zna kontekstu poza regułami: niespójność wykryje tylko dla wielkości opisanych w `groups`.
 - Raport tygodniowy nie zmienia danych; otwiera PR do przeglądu człowieka.
+
+## Cykl aktualizacji danych (R2a, ręczny, sterowany kalendarzem)
+
+Używany 24.11, 26.11 i 30.11.2026. Uruchamiany na polecenie właściciela, najlepiej po publikacjach z zakładki „Kalendarz”.
+
+1. **Kalendarz:** sprawdź, które wydarzenia minęły (sekcja „Minęło”) i czy mają `result`. Brak wyniku daje ostrzeżenie walidatora.
+2. **Liczby bierz ze strony źródła, nie z wyszukiwarki.** Wyszukiwarka podała 30.11 inflację 4,7%, a pierwotny odczyt GUS to 3,1%. Dla GUS: strona komunikatu i, gdy liczby są w tabelach, informacja sygnalna PDF (`pypdf` jest dostępny).
+3. **Dowód:** dla źródeł zmiennych lub liczb tylko w PDF zapisz `docs/evidence/rrrr-mm-dd-<nazwa>.json` (adres, fragment, data pobrania, skrót) i w twierdzeniu ustaw `snapshot`. Gdy źródło podaje wskaźnik (110,1), a twierdzenie to zmiana (+10,1%), ustaw `index: true`.
+4. **Sprzeczności w źródle zgłaszaj właścicielowi** (np. dwa różne notowania na jednej stronie), zamiast wybierać po cichu. Wybór i powód zapisz w notatce dowodu i w opisie PR.
+5. **Dane:** `steps.json` (wartość, `src` z pierwotnym na początku, `conf.asof`), `claims.json`, `sources.json` (nowe adresy), `changelog.json` (nowy wpis na górze, tylko przy zmianie wartości), wykresy, treści zależne (`news.json`, `headlines.json`, `start.json`, `problems.json`). Błąd, który trafił na stronę, trafia też do `method.json` → `corrections`.
+6. **Bramki:** `build.py`, `validate.py`, `consistency.py`, `verify_claims.py`, `unittest`, e2e, `design-lint.py`. Rozbieżne = stop.
+7. **PR na branchu, właściciel scala.** Po wdrożeniu: `npm --prefix tests/e2e run prod` (sprawdzenie produkcji).
+

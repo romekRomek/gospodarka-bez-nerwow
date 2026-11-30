@@ -1,19 +1,19 @@
 # Plan i priorytety (do decyzji właściciela)
 
-Stan na 26.11.2026 (po scaleniu PR #12–#15 i wdrożeniu). Zbiera w jednym miejscu wszystko, co jest otwarte: backlog ogólny (`docs/backlog.md`), backlog mapy (`docs/map-backlog.md`), pomysły rozbudowy (`docs/expansion-ideas.md`, `docs/data-topics.md`), otwarte punkty z `docs/PLAN.md` i z decyzji oraz wyniki bramek jakości. **Priorytety są moją rekomendacją**, kolejność i zakres rozstrzyga właściciel.
+Stan na 30.11.2026 (po scaleniu PR #12–#24 i wdrożeniu; produkcja sprawdzona). Zbiera w jednym miejscu wszystko, co jest otwarte: backlog ogólny (`docs/backlog.md`), backlog mapy (`docs/map-backlog.md`), pomysły rozbudowy (`docs/expansion-ideas.md`, `docs/data-topics.md`), otwarte punkty z `docs/PLAN.md` i z decyzji oraz wyniki bramek jakości. **Priorytety są moją rekomendacją**, kolejność i zakres rozstrzyga właściciel.
 
 ## 1. Stan na dziś (liczby z bramek)
 
 | Miara | Wynik | Uwaga |
 |---|---|---|
-| Testy jednostkowe / test w przeglądarce | 167 / 914 asercji, bez błędów | |
+| Testy jednostkowe / test w przeglądarce | 172 / 1041 asercji, bez błędów | Test w przeglądarce w Chromium; do tego pomiary w WebKit (`perf-webkit`, `perf-tab`) i sprawdzenie produkcji (`prod-check`) |
 | Walidacja danych | 0 błędów, 62 ostrzeżenia | 18 skrótów bez hasła, 14 o rejestrze źródeł (m.in. 77 źródeł „roboczych”), 8 definicji z wieloma zdaniami, 6 o twierdzeniach |
-| Weryfikacja twierdzeń kodem | 35 potwierdzonych, 0 rozbieżnych, 8 niedostępnych | Brent odświeżony i sprawdzany względem dowodu z archiwum (R1, R3) |
-| Kontrola spójności | 16 znalezisk (stan bazowy) | m.in. 6 twierdzeń bez źródła w treściach „mc” |
+| Weryfikacja twierdzeń kodem | 34 potwierdzone, 0 rozbieżnych, 1 brak w tekście, 6 niedostępnych | Zmienne źródła (Brent, WIG20) i tabele PDF GUS sprawdzane względem dowodu z archiwum (`snapshot`) |
+| Kontrola spójności | 13 znalezisk | m.in. 6 twierdzeń bez źródła w treściach „mc” |
 | Definicje w słowniku | 7 z 19 potwierdzonych w źródle | 12 „roboczych” |
-| Zdalne gałęzie w repozytorium | 15 | scalone PR-y, do sprzątnięcia (T2) |
+| Zdalne gałęzie w repozytorium | 24 (poza `main`) | 23 scalone (lista: `git branch -r --merged origin/main`), czekają na Twoją zgodę na usunięcie (T2); lokalne scalone usunięte 30.11 |
 
-**Najważniejszy fakt (po aktualizacji 26.11):** Brent odświeżony (ok. 95 USD, PR #15). **Strona nadal nie ma regularnego cyklu aktualizacji**, a przegląd dat pokazuje, że do 30.11 nie ma nowych publikacji oficjalnych (inflacja, płace, stopy, PKB), więc zmieniają się tylko notowania. Nowe dane przyjdą zgodnie z kalendarzem: **28–30.11** szybki szacunek inflacji GUS (data do potwierdzenia), **30.11** struktura PKB (GUS), **1.12** szybki szacunek inflacji strefy euro, **1–2.12** RPP, **8–9.12** Fed, **16–17.12** EBC.
+**Najważniejszy fakt (po aktualizacji 30.11):** strona jest aktualna do 30.11: nowe odczyty GUS (inflacja CPI za listopad 3,1%, PKB za III kwartał ze strukturą popytu), Brent i WIG20. **Cykl aktualizacji działa ręcznie, sterowany kalendarzem** (24.11, 26.11, 30.11); nie ma jeszcze harmonogramu w chmurze (D1). Minione wydarzenia zostają w kalendarzu z wynikiem do porównania z danymi. Najbliższe publikacje: **1.12** Eurostat (szybki szacunek inflacji strefy euro), **1–2.12** RPP, grudzień: wynagrodzenia i sprzedaż GUS, połowa grudnia: decyzja o programie CPN.
 
 ## 2. Jak oceniam priorytet
 
@@ -30,8 +30,8 @@ Każdą pozycję oceniam w czterech wymiarach: **zaufanie** (czy usuwa ryzyko b�
 
 | ID | Pozycja | Priorytet | Koszt | Dlaczego i zależności |
 |---|---|---|---|---|
-| R1 | **Aktualizacja danych na dziś** | **Zrobione 26.11** (PR #15) | S–M | Brent ok. 95 USD z liczbami pochodnymi i wpisem w dzienniku zmian. **WIG20 zostaje z datą 23.11**: nie znalazłem wiarygodnego, nowszego źródła (strona GPW blokuje pobranie), więc nie zgaduję. Pozostałe liczby czekają na publikacje z kalendarza. |
-| R2 | **Regularny cykl aktualizacji, sterowany kalendarzem wydarzeń**: po każdej publikacji z zakładki „Kalendarz” (np. 30.11, 1.12, 2.12) agent przygotowuje PR z nowymi liczbami, dowodami i wpisem w dzienniku zmian, weryfikator sprawdza, człowiek scala | **P0** | M | Wniosek z przeglądu 26.11: nowe dane pojawiają się w znanych terminach, więc cykl **nie musi być codzienny**, wystarczy reagować na wydarzenia (plus raz w tygodniu dla notowań). Kalendarz już zawiera te daty. Wymaga decyzji o koszcie (D1). |
+| R1 | **Aktualizacja danych** | **Zrobione 24.11, 26.11 i 30.11** (PR #15, #23) | S–M | 30.11: CPI (3,1%), paliwa, PKB III kw., Brent, WIG20, z dowodami w `docs/evidence/`. Brent i WIG20 pochodzą z agregatorów poziomu 3 (pewność „średnia”); do zastąpienia danymi GPW, gdy będą dostępne maszynowo. Ruch tankowców przez Ormuz nie ma źródła, więc nie jest odświeżany. |
+| R2 | **Regularny cykl aktualizacji, sterowany kalendarzem wydarzeń**: po każdej publikacji z zakładki „Kalendarz” agent przygotowuje PR z nowymi liczbami, dowodami i wpisem w dzienniku zmian, weryfikator sprawdza, człowiek scala | **P0 (w toku)** | M | **Wariant ręczny (R2a) działa** i został użyty trzy razy; brakuje harmonogramu (R2b, decyzja D1) i checklisty w `docs/verification.md`. Nowe dane pojawiają się w znanych terminach, więc cykl nie musi być codzienny. Kalendarz zachowuje minione wydarzenia z wynikiem. |
 | R3 | **Twierdzenia o zmiennych źródłach** weryfikowane względem zarchiwizowanego dowodu | **Zrobione 26.11** (PR #15) | S | Pole `snapshot` w `claims.json`; nowy dowód zapisujemy przy każdej aktualizacji liczby. |
 | R4 | Przegląd 77 źródeł „roboczych” przez redaktora, naprawa etykiety „Reuters” (adres prowadzi do daily-sun.com) | **P1** | M | Dotyczy wiarygodności źródeł. Wymaga agenta `redaktor` (nieskalibrowany, patrz R6). |
 | R5 | Hasła glosariusza: 14 skrótów bez definicji (UE, CPN, WIG20, MFW, UKMTO, PIE, GW, VAT, FOMO, IEA, IRENA, KE, PMI, GPW) i 12 haseł roboczych do potwierdzenia | **P1** | M | Zasada 7. Część stron (MFW, UKMTO, GPW) blokuje pobranie, więc potrzebne inne źródła pierwotne. |
@@ -67,7 +67,7 @@ Każdą pozycję oceniam w czterech wymiarach: **zaufanie** (czy usuwa ryzyko b�
 |---|---|---|---|---|
 | E1 | **Tryb spokojny i dostępność** (wersje tekstowe wykresów, wysoki kontrast, bez animacji, większa czcionka, czytnik ekranu) | **P1** | M | Ostatnia niezrobiona pozycja fali A. Ułatwia dotarcie do osób przeciążonych i z niepełnosprawnościami. Lepiej zrobić, zanim strona urośnie. |
 | E2 | **Kanał opinii** (zwykły feedback, D18) | **P1** | S | Decyzja jest, wdrożenia nie. Bez tego nie wiemy, czy strona pomaga. Wymaga wskazania kanału (patrz pkt 5, D4). |
-| E3 | **Test na prawdziwych odbiorcach i urządzeniach** (krok 5 planu, po stronie właściciela): telefon, przeciąganie, zrozumiałość „Decyduje / Dotyczy” | **P1** | S (Twój czas) | Tylko Ty możesz to zrobić. Wiele rzeczy sprawdziłem testami, ale nie na prawdziwym telefonie. |
+| E3 | **Test na prawdziwych odbiorcach i urządzeniach** (krok 5 planu, po stronie właściciela): telefon, przeciąganie, zrozumiałość „Decyduje / Dotyczy” | **P1 (częściowo)** | S (Twój czas) | Telefon: właściciel sprawdził mapę na iPhonie 26–27.11 i znalazł dwa błędy mapy (naprawione, D31–D32); „działa płynnie” po D33. **Zostaje:** zrozumiałość treści u osób spoza projektu. Pomiary (GoatCounter, D35) pokażą, co jest używane. |
 | E4 | Biblioteka „ta sama liczba, dwa nagłówki” (kilkanaście par z faktem i źródłem) | P2 | M | Rdzeń marki. Wymaga weryfikacji treści (test sensu) i kalibracji agentów (R6). |
 | E5 | „Uczę się”: ścieżki po 2 minuty z pytaniem sprawdzającym | P2 | L | Największa wartość edukacyjna, największy koszt. Po R6. |
 | E6 | Mój profil (lokalny), dane otwarte, RSS | P3 | S–M | Wygoda, nie fundament. |
@@ -91,7 +91,7 @@ Każdą pozycję oceniam w czterech wymiarach: **zaufanie** (czy usuwa ryzyko b�
 | ID | Pozycja | Priorytet | Koszt | Dlaczego |
 |---|---|---|---|---|
 | T1 | **Skaner nagłówków** (B1): ustalić, co nie działa, naprawić i pokazać | P2 | S–M | Schowany. Nie odtworzyłem usterki, potrzebne szczegóły od właściciela. |
-| T2 | Sprzątanie 13 zdalnych gałęzi (po scaleniu są niepotrzebne) | P2 | S | Porządek w repozytorium. |
+| T2 | Sprzątanie zdalnych gałęzi | P2 (**czeka na zgodę**) | S | 23 zdalne gałęzie są w całości scalone do `main` (commity zostają w historii, PR-y w GitHubie). Usunięcie wymaga Twojej zgody (system uprawnień zablokował je agentowi 30.11); można też usunąć w GitHubie: Branches → Merged. Lokalne scalone już usunięte. |
 | T3 | Kontrola unikalności klas CSS w lincie (B4) | P3 | S | Trzy kolizje nazw w tej sesji, więc tania ochrona. |
 | T4 | Skrócenie wysokości kart par nagłówków na telefonie (B5, ok. 1160 px) | P3 | S–M | Czytelność. |
 | T5 | Aktualizacja wersji akcji w CI (ostrzeżenie o wycofaniu Node 20) | P3 | S | Na razie tylko ostrzeżenie. |
@@ -102,7 +102,7 @@ Iteracja to zestaw małych PR-ów, nie czas kalendarzowy.
 
 | Iteracja | Zakres | Cel |
 |---|---|---|
-| **1: zaufanie teraz** | ~~R1 (aktualizacja danych)~~ **zrobione**, ~~R3 (dowody dla zmiennych źródeł)~~ **zrobione**, E3 (Twój test na telefonie), T2 (sprzątanie gałęzi, 15 zdalnych gałęzi) | Strona znów jest aktualna i uczciwie to pokazuje; wiemy, jak działa na prawdziwym urządzeniu |
+| **1: zaufanie teraz** | ~~R1 (aktualizacja danych)~~ **zrobione**, ~~R3 (dowody dla zmiennych źródeł)~~ **zrobione**, E3 (test u osób spoza projektu; telefon sprawdzony), T2 (usunięcie 23 scalonych zdalnych gałęzi, czeka na zgodę) | Strona znów jest aktualna i uczciwie to pokazuje; wiemy, jak działa na prawdziwym urządzeniu |
 | **2: fundament jakości** | R2 (cykl aktualizacji, wariant wg decyzji D1), R6 (kalibracja agentów), E1 (tryb spokojny i dostępność), E2 (kanał opinii) | Strona utrzymuje się sama, mierzymy jakość, zamykamy falę A |
 | **3: rzetelność treści** | R4 (przegląd źródeł), R5 (hasła), R8 (źródła terminów) | Domknięte zaległości zasady 7 i 8 |
 | **4: Dom i kredyty** | M1-1 (badanie NBP), M1-0 (widok „Codzienność”), M1-2…6 (3–5 węzłów) | Pierwsza duża wartość nowych tematów |
@@ -118,10 +118,10 @@ Iteracja to zestaw małych PR-ów, nie czas kalendarzowy.
 |---|---|---|
 | D1 | Aktualizacja danych: **R2a** (uruchamiana ręcznie na Twoje polecenie, np. raz w tygodniu) czy **R2b** (harmonogram w chmurze)? | R2a na start (oszczędza limit), R2b po kalibracji agentów (R6) |
 | D2 | Kolejność: **jakość najpierw** (iteracje 1–3) czy **mapa najpierw** (iteracja 4 wcześniej)? | Jakość najpierw |
-| D3 | Wykonać R1 (aktualizacja danych) **teraz**? | Tak, to P0 |
+| D3 | Wykonać R1 (aktualizacja danych) **teraz**? | **Rozstrzygnięte:** zrobione 24.11, 26.11, 30.11 |
 | D4 | Kanał opinii (E2): jaki? (np. adres e-mail do kontaktu, formularz zewnętrzny, link do zgłoszeń w repozytorium). Nie wymyślam adresu | Zwykły link/e-mail wskazany przez Ciebie, bez zbierania danych |
 | D5 | Skaner (T1): na jakim urządzeniu i z jakim nagłówkiem nie działał? | Bez tego zostaje schowany |
-| D6 | Czy pytanie o język EN i analitykę zostaje „nie” (PLAN §7)? | **Rozstrzygnięte 26.11:** analityka wchodzi (prywatnościowa, D28), język EN zostaje „nie” |
+| D6 | Czy pytanie o język EN i analitykę zostaje „nie” (PLAN §7)? | **Rozstrzygnięte:** analityka włączona 30.11 (GoatCounter, D28, D35), język EN zostaje „nie” |
 
 ## 6. Czego ten plan nie obejmuje
 

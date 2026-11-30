@@ -1,6 +1,6 @@
 # Pomiary (analityka)
 
-Status: **włączone po scaleniu PR „analityka-wlaczona”** (30.11.2026): właściciel założył konto GoatCounter i podał kod witryny `woodshedsomali` (wpisany w `src/data/analytics.json`). Wyłączenie: pusty `site`. Decyzja: D28, włączenie D35.
+Status: **włączone i wdrożone 30.11.2026** (PR #24). Właściciel założył konto GoatCounter, kod witryny `woodshedsomali` jest w `src/data/analytics.json`. Wyłączenie: pusty `site`. Decyzje: D28, D35. **Sprawdzone na produkcji** (`npm run prod`): skrypt `gc.zgo.at/count.js` pobierany, sygnały idą na `woodshedsomali.goatcounter.com`, żadnych innych kont, bez błędów w konsoli. Pulpit: `https://woodshedsomali.goatcounter.com`.
 
 ## Zasady
 
