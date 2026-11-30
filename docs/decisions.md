@@ -14,6 +14,12 @@ Najnowsze na górze. Agent czyta ten plik przed propozycją zmiany i nie wraca d
 |---|---|---|---|
 | D20 | **Nowa zakładka „Kalendarz”** („Najbliższe 30 dni”), zasilana z `soon.events` (bez nowego pola z datą). **Termin trafia do kalendarza z oznaczeniem poziomu źródła** (pierwotne/wtórne); konkretna data bez źródła daje ostrzeżenie. Daty sprawdzone 25.11: EBC 16–17.12 oraz inflacja HICP 1.12 (szybki szacunek) i 17.12 (pełne dane) z kalendarzy EBC (poziom 1), Fed 8–9.12 (rejestr), RPP 1–2.12 (harmonogram za NBP, wtórne), GUS 30.11 (analizy.pl, wtórne). | Pozycja #3 z `docs/expansion-ideas.md`: znane daty uspokajają i pokazują „co może o tym zadecydować”. D19 dopuszcza nowe pozycje w nawigacji. | **Korekta danych:** węzły `bank` i `west` miały „grudzień” dla EBC (jest 16–17.12), a `west` tylko 17.12 jako „inflacja za listopad” (1.12 to szybki szacunek, 17.12 pełne dane). Strony NBP i GUS nie dały dat maszynowo, więc RPP i GUS są wtórne. Pozostałe wydarzenia z datą bez źródła to ostrzeżenia walidatora (backlog). |
 
+## 30.11.2026: D35, pomiary włączone (GoatCounter, kod witryny od właściciela)
+
+| # | Decyzja | Powód | Skutek |
+|---|---|---|---|
+| D35 | W `analytics.json` wpisany `site: "woodshedsomali"` (konto GoatCounter właściciela). Skrypt `gc.zgo.at/count.js` ładuje się tylko przy skonfigurowanej witrynie i braku sprzeciwu (DNT, `#nietrack`); zasady i lista zdarzeń w `docs/analytics.md`. Test dymny podmienia skrypt i sygnały atrapą (offline) i sprawdza adres konta oraz to, że zdarzenia mają same nazwy, bez adresów i parametrów. | Właściciel podał kod witryny (30.11.2026) po przygotowaniu pomiarów w D28. | Po wdrożeniu odsłony i zdarzenia widać na pulpicie `woodshedsomali.goatcounter.com`. Do ręcznej weryfikacji po wdrożeniu: pojawia się odsłona i zdarzenia po kliknięciu zakładek. Małe liczby (poniżej ok. 30 wizyt) nie dają wniosków. |
+
 ## 30.11.2026: D34, aktualizacja danych z 30.11 i minione wydarzenia w kalendarzu
 
 | # | Decyzja | Powód | Skutek |
@@ -49,6 +55,12 @@ Najnowsze na górze. Agent czyta ten plik przed propozycją zmiany i nie wraca d
 | # | Decyzja | Powód | Skutek |
 |---|---|---|---|
 | D29 | **Mapa jest renderowana w dwóch warstwach i ma „tryb lekki”.** (1) Statyczna część (morze, kontynenty, powiększenie Polski, podpisy) leży w osobnym SVG pod spodem, a nakładka z węzłami, zależnościami, trasą i animacjami jako jedyna jest przemalowywana. (2) **Tryb lekki** (Safari, małe i dotykowe ekrany, `prefers-reduced-motion`): bez filtrów SVG (`feTurbulence`, `feDisplacementMap`), bez nieskończonych animacji i statków. Na komputerach z Chrome/Firefox zostaje wygląd z „odręcznym” przesunięciem. (3) Wyrażenie regularne glosariusza bez `lookbehind` (starsze iPhone'y). | Zgłoszenie właściciela: na iPhonie (Safari) strona się zacina, nie da się przełączać menu, a Safari pisze „wielokrotnie wystąpił problem”, głównie na mapie. Pomiar w prawdziwym WebKit potwierdził: mapa miała **1–4 klatki/s** (także w Safari na Macu), każdy węzeł kosztował ok. 1,1 s, bo filtry i animacje wymuszały przemalowanie całego SVG (ok. 4 mln pikseli przy 3× DPR). **Test dymny w Chromium nie mógł tego wykryć** (luka w testach). | Po zmianie: **30 klatek/s w spoczynku i po kliknięciu, kliknięcie węzła ok. 0,3 s (było ok. 1,1 s)**. Dodany pomiar w WebKit (`tests/e2e/perf-webkit.mjs`, krok CI na razie nieblokujący) i asercje dwuwarstwowości oraz trybu lekkiego. **Nie sprawdzone na prawdziwym iPhonie** (to emulacja w WebKit na Macu, bez jego limitów pamięci). Utrata: na Safari i telefonach mapa nie ma „odręcznego” rozchwiania ani ruchu statków. |
+
+## 26.11.2026: D28, pomiary (analityka) włączalne jednym kodem
+
+| # | Decyzja | Powód | Skutek |
+|---|---|---|---|
+| D28 | **Dodajemy podstawowe, prywatnościowe pomiary** (GoatCounter, bez cookies, bez danych osobowych, bez treści wpisywanych przez czytelnika). **To zmienia wcześniejsze „bez analityki”** (D18, `PLAN.md` §7). Pomiary są **domyślnie wyłączone** do czasu wpisania kodu konta w `src/data/analytics.json`; respektujemy „Nie śledź” i `#nietrack`; jawny opis w „Jak to sprawdzamy” i odnośnik „Prywatność” w stopce. Lista zdarzeń i zasady: `docs/analytics.md`. | Prośba właściciela po opublikowaniu posta o stronie: potrzebne główne pomiary, żeby wiedzieć, co jest używane, a co niejasne. | Narzędzie wymaga konta, którego nie mogę założyć za właściciela, więc włączenie to jeden kod. Pomiary nie są celem strony i nie wolno optymalizować pod czas ani liczbę kliknięć. Opis prywatności nie jest poradą prawną. |
 
 ## 26.11.2026: D27, aktualizacja danych o ropie i dowody z archiwum dla zmiennych źródeł
 

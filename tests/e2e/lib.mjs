@@ -144,6 +144,12 @@ export async function isolateNetwork(context, { liveCdn = false } = {}) {
     if (FONT_URL.test(url)) {
       return route.fulfill({ status: 200, contentType: url.includes('/css') ? 'text/css' : 'font/woff2', body: '' });
     }
+    // GoatCounter (dostawca pomiarów, jedyny dozwolony adres zewnętrzny poza CDN i czcionkami): skrypt zastępujemy atrapą zapisującą zdarzenia, sygnały dostają pustą odpowiedź
+    if (url === 'https://gc.zgo.at/count.js') {
+      state.analyticsScript = (state.analyticsScript || 0) + 1;
+      return route.fulfill({ status: 200, contentType: 'text/javascript', body: 'window.goatcounter=window.goatcounter||{};window.goatcounter.count=function(v){(window.__gcsent=window.__gcsent||[]).push(v);};' });
+    }
+    if (/^https:\/\/[a-z0-9-]+\.goatcounter\.com\//.test(url)) return route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
     state.blocked.push(url);
     return route.abort('blockedbyclient');
   });

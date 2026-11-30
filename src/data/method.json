@@ -29,6 +29,29 @@
         {"t": "2. Redaktor i weryfikator (agenci)", "d": "Oceniają teksty według jawnej listy kryteriów, między innymi czy powiązanie między liczbą a tematem da się uzasadnić jednym zdaniem. Ta warstwa jest w fazie wdrażania i kalibracji."},
         {"t": "3. Człowiek", "d": "Decyduje o sprawach wartościowych i o tym, co jest niejasne. Dostaje zbiorczy raport z propozycją i dowodem."}
       ]
+    },
+    {
+      "id": "prywatnosc",
+      "t": "Prywatność i pomiary",
+      "lead": "Chcemy wiedzieć, co jest przydatne, a co niejasne, i robimy to bez śledzenia ludzi.",
+      "items": [
+        {
+          "t": "Co liczymy",
+          "d": "Anonimowe odsłony oraz kliknięcia w główne elementy: zakładki, węzły mapy, okna, hasła słownika, kliknięcia w źródła i dojście do końca karuzeli. Zapisujemy samą nazwę zdarzenia, bez treści."
+        },
+        {
+          "t": "Czego nie robimy",
+          "d": "Nie używamy plików cookies i nie zbieramy danych osobowych ani niczego, co wpisujesz. Nie łączymy odwiedzin w profil osoby. To nie jest porada prawna, tylko opis tego, co robi strona."
+        },
+        {
+          "t": "Jak to wyłączyć",
+          "d": "Przeglądarka z włączonym ustawieniem „Nie śledź” nie wysyła żadnych pomiarów. Możesz też dopisać do adresu strony „#nietrack”, a pomiary wyłączą się w tej przeglądarce na stałe."
+        },
+        {
+          "t": "Po co",
+          "d": "Żeby widzieć, które części strony są używane, a które pomijane, i poprawiać te niejasne. Liczby traktujemy jako wskazówkę, a nie jako cel strony."
+        }
+      ]
     }
   ],
   "corrections_intro": "Gdy błąd trafił na stronę, poprawiamy go i zapisujemy tutaj, także drobny. Najnowsze są na górze.",
