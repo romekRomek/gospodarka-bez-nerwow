@@ -1,0 +1,8 @@
+{
+ "claim": "Brent (kontrakt ICE), 30.11.2026 w ciągu dnia: 91,441 USD; zmiana miesięczna wg strony; opis rynku z dnia",
+ "url": "https://pl.tradingeconomics.com/commodity/brent-crude-oil",
+ "fetched": "2026-11-30T13:00:00Z",
+ "fragment": "Obecny 91.441 Dzienna Zmiana 1.34 1.49% Miesięcznie -12.72% Rocznie 44.75% Q4 Prognozy TE 95.575 Brent oil - streszczenie Ceny ropy Brent wzrosły w poniedziałek w kierunku 92 USD za baryłkę, ale nadal zmierzały do niemal 20-procentowego spadku w listopadzie, co oznaczałoby pierwszy miesięczny spadek od czerwca, mimo odbicia globalnej podaży w obliczu utrzymujących się napięć na Bliskim Wschodzie.",
+ "sha256_page_text": "9753376b89d30ea8dbb84dd4ef41f4321609600bd3f89c1658de7d3458798bc3",
+ "note": "Strona zmienia się codziennie; ten plik jest dowodem stanu z chwili pobrania. Uwaga: w innym miejscu tej samej strony jest starszy tekst statystyczny („29 listopada 2026 r. cena ropy Brent wzrosła do 95,09 USD”), sprzeczny z notowaniem bieżącym i opisem rynku. Przyjęto notowanie bieżące (91,4), zgodne z opisem; sprzeczność zgłoszono właścicielowi."
+}

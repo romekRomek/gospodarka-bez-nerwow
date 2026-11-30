@@ -1,0 +1,8 @@
+{
+ "claim": "GUS, wstępny szacunek PKB za III kwartał 2026: +3,5% r/r; popyt krajowy +3,2%; spożycie gospodarstw domowych +2,7%; nakłady brutto na środki trwałe +8,3%; II kw. 104,1",
+ "url": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-,3,97.html",
+ "fetched": "2026-11-30T13:00:00Z",
+ "fragment": "Tablica 1, wiersz Dynamika realnego PKB, kolumny 2 kw. 2026 i 3 kw. 2026 (analogiczny kwartał roku poprzedniego = 100): 104,1 oraz 103,5. Dynamika realnego PKB 102,5 103,6 103,0 103,7 103,4 103,5 104,0 104,3 103,7 104,1 103,5 Dynamika realnego PKB niewyrównanego sezonowo w 3 kwartale 2026 r. w porównaniu z opublikowanym 13.11.2026 r. szybkim szacunkiem PKB nie uległa zmianie i wyniosła 103,5. Na wzrost PKB w 3 kwartale 2026 r. wpłynęło zwiększenie popytu krajowego o 3,2% (w 2 kwartale 2026 r. wzrost wyniósł 3,7%). Spożycie w sektorze gospodarstw domowych zwiększyło się o 2,7%, a spożycie publiczne o 1,0% (w 2 kwartale 2026 r. odpowiednio o 2,8% i 3,2%). Nakłady brutto na środki trwałe zwiększyły się o 8,3% (wobec wzrostu w 2 kwartale 2026 r. o 8,5%). Akumulacja brutto o 7,4% (wobec wzrostu w 2 kwartale 2026 r. o 8,4%). Eksport netto nadal miał pozytywny wpływ na tempo wzrostu gospodarczego, który wyniósł +0,4 p. proc.",
+ "sha256_page_text": "5151ad557fe0beaa9d5c5f60179363a4f085282322415c35a88ec755382bda5a",
+ "note": "Treść z informacji sygnalnej GUS (PDF, 30.11.2026), podlinkowanej na stronie; tekst strony zawiera tylko PKB r/r i k/k. Zdanie otwierające fragment to odczyt kolumn tabeli (w PDF liczby stoją po spacji w jednym wierszu)."
+}

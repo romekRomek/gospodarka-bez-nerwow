@@ -1,0 +1,8 @@
+{
+ "claim": "WIG20, zamknięcie sesji 27.11.2026: 4090,19 pkt; zamknięcie 23.11: 4170,92; koniec 2025: 3184,02",
+ "url": "https://www.biznesradar.pl/notowania/WIG20",
+ "fetched": "2026-11-30T13:00:00Z",
+ "fragment": "Zmiana 1d: +44.32 (+1.08%) 4090.19 27.11.2026 Zmiana 7d: -36.41 (-0.87%) 4170.92 23.11.2026 Zmiana 1m: -46.37 (-1.11%) 4180.88 30.10.2026 Zmiana 3m: +140.81 (+3.53%) 3993.70 28.08.2026 Zmiana YTD: +950.49 (+29.85%) 3184.02 30.12.2025 Max 52 tyg : 4321.54",
+ "sha256_page_text": "68e75be4e7d35fd5c8c4e3bc15da9a5533c069a3d3fb748407390ddeab002ec5",
+ "note": "Strona pokazuje kurs bieżący (30.11, 12:00: 4134,51) i kursy odniesienia, w tym zamknięcie 27.11. Agregator (poziom 3), do zastąpienia danymi GPW, gdy będą dostępne maszynowo."
+}

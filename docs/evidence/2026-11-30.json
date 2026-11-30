@@ -1,0 +1,791 @@
+{
+ "date": "2026-11-30",
+ "summary": {
+  "potwierdzone": 34,
+  "rozbieżne": 0,
+  "brak w tekście": 1,
+  "niedostępne": 6
+ },
+ "claims": [
+  {
+   "id": "derrick-m-1",
+   "node": "derrick",
+   "field": "m",
+   "value": 91,
+   "unit": "USD/bbl",
+   "period": "2026-11-30",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "archiwum",
+     "url": "https://pl.tradingeconomics.com/commodity/brent-crude-oil",
+     "result": "potwierdzone",
+     "fragment": "Obecny 91.441 Dzienna Zmiana 1.34 1.49% Miesięcznie -12.72% Rocznie 44.75% Q4 Prognozy TE 95.575 Brent oil - streszczenie Ceny ropy Brent wz",
+     "sha256": "9753376b89d30ea8dbb84dd4ef41f4321609600bd3f89c1658de7d3458798bc3",
+     "fetched": "2026-11-30T13:00:00Z",
+     "detail": "dowód z archiwum (źródło zmienne), nie strona na żywo"
+    }
+   ]
+  },
+  {
+   "id": "derrick-mc-2",
+   "node": "derrick",
+   "field": "mc",
+   "value": 114,
+   "unit": "USD/bbl",
+   "period": "2026-10-27",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "nation-thailand-brent-27-10",
+     "url": "https://www.nationthailand.com/news/world/40072812",
+     "result": "potwierdzone",
+     "fragment": "e Nation Editorial Team สลับเป็นเสียงผู้ชาย Play Loading... Brent settled at US$113.88 a barrel as Middle East talks continued, but attacks near the Strait of Hormuz kept oil supply risks in focus. Br",
+     "sha256": "c46168c3a3c47cbbb5ec632e3c6f9f8d9dcb5412789e75f82a097fc233830027",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "derrick-mc-3",
+   "node": "derrick",
+   "field": "mc",
+   "value": -20,
+   "unit": "%",
+   "period": "2026-11-30",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "result": "niedostępne",
+     "detail": "twierdzenie bez źródła (src puste)"
+    }
+   ]
+  },
+  {
+   "id": "gate-m-1",
+   "node": "gate",
+   "field": "m",
+   "value": 35,
+   "unit": "%",
+   "period": "2026-W46",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "result": "niedostępne",
+     "detail": "twierdzenie bez źródła (src puste)"
+    }
+   ]
+  },
+  {
+   "id": "pump-m-1",
+   "node": "pump",
+   "field": "m",
+   "value": 10.1,
+   "unit": "%",
+   "period": "2026-11",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "archiwum",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,21,47.html",
+     "result": "potwierdzone",
+     "fragment": "00,3100,5 Energia elektryczna, gaz i inne paliwa 106,5100,6 Paliwa i smary do prywatnych środków transportu 110,1 92,4",
+     "sha256": "c0b9234c21344caf846a5981d940ee0a98850746cd16a87aa8e0d769857bd260",
+     "fetched": "2026-11-30T13:00:00Z",
+     "detail": "dowód z archiwum (źródło zmienne), nie strona na żywo"
+    }
+   ]
+  },
+  {
+   "id": "shop-m-1",
+   "node": "shop",
+   "field": "m",
+   "value": 3.1,
+   "unit": "%",
+   "period": "2026-11",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "gus-cpi-flash-2026-11",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,21,47.html",
+     "result": "potwierdzone",
+     "fragment": "h według szybkiego szacunku w listopadzie 2026 r. wzrosły o 3,1% (wskaźnik cen 103,1) w porównaniu z analogicznym miesiącem ub. roku, a w porównaniu z poprzedni",
+     "sha256": "4e74ec4957891cd03cfc1b30dd03a212f15dd99867488bea0f514faf856107f8",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "shop-mc-2",
+   "node": "shop",
+   "field": "mc",
+   "value": 3.5,
+   "unit": "%",
+   "period": "2026-10",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "gus-cpi-2026-10",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-w-pazdzierniku-2026-r-,2,180.html",
+     "result": "potwierdzone",
+     "fragment": "rów i usług konsumpcyjnych w październiku 2026 r. wzrosły o 3,5% w porównaniu z analogicznym miesiącem ub. roku (przy wzroście cen usług o 4,9% i towarów o 2,9%",
+     "sha256": "d77a242ec96bd85c863d8999d3044c24a6d1a14ec305c0ac5aa51de138d6ea66",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "bank-m-1",
+   "node": "bank",
+   "field": "m",
+   "value": 3.75,
+   "unit": "%",
+   "period": "2026-11-04",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "finwire-decyzja-rpp-4-11",
+     "url": "https://finwire.pl/artykuly/decyzja-rpp-4-listopad-2026-stopy-bez-zmian",
+     "result": "potwierdzone",
+     "fragment": "RPP w listopadzie 2026: stopy bez zmian, referencyjna 3,75% Przejdź do treści finwire .pl Mieszkania Najczęściej otwierane Mapa inwestycji Co się buduje: ",
+     "sha256": "6338355b0d0d678a235ae4de806d9c4b1dc45003a4238de91cbb6a20f33cd56c",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "bank-mc-2",
+   "node": "bank",
+   "field": "mc",
+   "value": 4.0,
+   "unit": "%",
+   "period": "2026-10-28",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "result": "niedostępne",
+     "detail": "twierdzenie bez źródła (src puste)"
+    }
+   ]
+  },
+  {
+   "id": "bank-mc-3",
+   "node": "bank",
+   "field": "mc",
+   "value": 2.5,
+   "unit": "%",
+   "period": "2026-10-29",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "result": "niedostępne",
+     "detail": "twierdzenie bez źródła (src puste)"
+    }
+   ]
+  },
+  {
+   "id": "worker-m-1",
+   "node": "worker",
+   "field": "m",
+   "value": 2.4,
+   "unit": "%",
+   "period": "2026-10",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "gus-wynagrodzenia-2026-10",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-zatrudnienie-i-wynagrodzenie-w-sektorze-przedsiebiorstw-w-pazdzierniku-2026-r-,3,179.html",
+     "result": "brak w tekście",
+     "fragment": "",
+     "sha256": "a6b8748156a45a68eab85ef43363ab522c091dcb3551969e1e5b44064ec96f27",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    },
+    {
+     "src": "finwire-wynagrodzenia-pazdziernik",
+     "url": "https://finwire.pl/artykuly/przecietne-wynagrodzenie-pazdziernik-2026-sektor-przedsiebiorstw-gus",
+     "result": "potwierdzone",
+     "fragment": "1% więcej niż przed rokiem. Po uwzględnieniu inflacji płace realnie wzrosły o 2,4% r/r. Skrajne przeciętne płace wśród 16 województw w październiku 2026 to 10770,95 zł w wojewódz",
+     "sha256": "09a272de393889ce2d9f87240d7e13993d785f01f7e0a7b4d07935177f5e33b7",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "worker-mc-2",
+   "node": "worker",
+   "field": "mc",
+   "value": 6.1,
+   "unit": "%",
+   "period": "2026-10",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "gus-wynagrodzenia-2026-10",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-zatrudnienie-i-wynagrodzenie-w-sektorze-przedsiebiorstw-w-pazdzierniku-2026-r-,3,179.html",
+     "result": "potwierdzone",
+     "fragment": "26 r. było nominalnie wyższe o 1,5% niż we wrześniu br. i o 6,1% wyższe w porównaniu z październikiem 2025 r. Przeciętne zatrudnienie po przeliczeniu wymiarów e",
+     "sha256": "a6b8748156a45a68eab85ef43363ab522c091dcb3551969e1e5b44064ec96f27",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "debt-m-1",
+   "node": "debt",
+   "field": "m",
+   "value": 7.1,
+   "unit": "% PKB",
+   "period": "2026",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "xyz-pl-notyfikacje-edp-deficyt-i-dlug",
+     "url": "https://xyz.pl/?p=265113",
+     "result": "potwierdzone",
+     "fragment": "miast w 2026 r. prognozowany jest jego nieznaczny spadek do 7,1 proc. PKB. Wynik za 2025 jest nieco lepszy, niż prognozowano wcześniej (7,3 proc.). Jest to w du",
+     "sha256": "b1f1f369b3b879f0146066f720e4fb6cf2531a5f9bf1ccbe00ba867e30aa6e5e",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "tree-m-1",
+   "node": "tree",
+   "field": "m",
+   "value": 4090,
+   "unit": "pkt",
+   "period": "2026-11-27",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "archiwum",
+     "url": "https://www.biznesradar.pl/notowania/WIG20",
+     "result": "potwierdzone",
+     "fragment": "Zmiana 1d: +44.32 (+1.08%) 4090.19 27.11.2026 Zmiana 7d: -36.41 (-0.87%) 4170.92 23.11.2026 Zmiana 1m: -46.37 (-1.11%) 4180.88 30.10.2026 Zmiana 3m: +140.81 (+3.53%) 3",
+     "sha256": "68e75be4e7d35fd5c8c4e3bc15da9a5533c069a3d3fb748407390ddeab002ec5",
+     "fetched": "2026-11-30T13:00:00Z",
+     "detail": "dowód z archiwum (źródło zmienne), nie strona na żywo"
+    }
+   ]
+  },
+  {
+   "id": "tree-mc-2",
+   "node": "tree",
+   "field": "mc",
+   "value": 4320,
+   "unit": "pkt",
+   "period": "2026-11-13",
+   "result": "brak w tekście",
+   "evidence": [
+    {
+     "src": "wnp-rekord-wig20-z-13-11-i-sesja-z-20-11",
+     "url": "https://www.wnp.pl/rynki/koszmarny-koniec-tygodnia-na-gpw-najgorsza-sesja-od-marca,1122059.html",
+     "result": "brak w tekście",
+     "fragment": "",
+     "sha256": "1bf1b0ee04ea23a46dc13c38ffc64a5bfa13780e3c175f5e6832ff051aa43a56",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "tree-mc-3",
+   "node": "tree",
+   "field": "mc",
+   "value": 28,
+   "unit": "%",
+   "period": "2026-11-27",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "archiwum",
+     "url": "https://www.biznesradar.pl/notowania/WIG20",
+     "result": "potwierdzone",
+     "fragment": "1 (+3.53%) 3993.70 28.08.2026 Zmiana YTD: +950.49 (+29.85%) 3184.02 30.12.2025 Max 52 tyg : 4321.54",
+     "sha256": "68e75be4e7d35fd5c8c4e3bc15da9a5533c069a3d3fb748407390ddeab002ec5",
+     "fetched": "2026-11-30T13:00:00Z",
+     "detail": "dowód z archiwum (źródło zmienne), nie strona na żywo"
+    }
+   ]
+  },
+  {
+   "id": "sun-m-1",
+   "node": "sun",
+   "field": "m",
+   "value": 3.5,
+   "unit": "%",
+   "period": "2026-Q3",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "gus-pkb-wstepny-2026-q3",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-,3,97.html",
+     "result": "potwierdzone",
+     "fragment": "wnany sezonowo w 3 kwartale 2026 r. zwiększył się realnie o 3,5% rok do roku, wobec wzrostu o 4,0% w analogicznym kwartale 2025 r. (w cenach stałych średniorocz",
+     "sha256": "cc99f406ca51cb87ee3c4394bf529ae5af6c1b53f7fceaebd3590c4b3c41ece5",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "sun-mc-2",
+   "node": "sun",
+   "field": "mc",
+   "value": 4.1,
+   "unit": "%",
+   "period": "2026-Q2",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "archiwum",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-,3,97.html",
+     "result": "potwierdzone",
+     "fragment": "Tablica 1, wiersz Dynamika realnego PKB, kolumny 2 kw. 2026 i 3 kw. 2026 (analogiczny kwartał roku poprzedniego = 100): 104,1 oraz 103,5. Dynamika realnego PKB 102,5103,6103,0103,7103,4103,5104,0104,3103,7104,1103,5 Dyna",
+     "sha256": "5151ad557fe0beaa9d5c5f60179363a4f085282322415c35a88ec755382bda5a",
+     "fetched": "2026-11-30T13:00:00Z",
+     "detail": "dowód z archiwum (źródło zmienne), nie strona na żywo"
+    }
+   ]
+  },
+  {
+   "id": "west-m-1",
+   "node": "west",
+   "field": "m",
+   "value": 1.1,
+   "unit": "%",
+   "period": "2026",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "xyz-pl-prognozy-mfw-dla-polski",
+     "url": "https://xyz.pl/?p=261350",
+     "result": "potwierdzone",
+     "fragment": "ie szybciej niż największe gospodarki unijne, w tym Niemcy (1,1 proc.), Francja (0,7 proc.), Włochy (0,6 proc.) i Hiszpania (1,8 proc.). Wykres interaktywny Peł",
+     "sha256": "8ef8aef8b0bf3f60bf0301eea4f88bf14700b172c767c06899288cc3e51d5e60",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "west-mc-2",
+   "node": "west",
+   "field": "mc",
+   "value": 1.3,
+   "unit": "%",
+   "period": "2026",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "xyz-pl-prognozy-mfw-dla-polski",
+     "url": "https://xyz.pl/?p=261350",
+     "result": "potwierdzone",
+     "fragment": "znacznie szybciej niż największe gospodarki unijne: Niemcy (1,3 proc.), Hiszpania (2,5 proc.), Włochy (0,8 proc.) i Francja (0,4 proc.). Na drugim końcu zestawi",
+     "sha256": "8ef8aef8b0bf3f60bf0301eea4f88bf14700b172c767c06899288cc3e51d5e60",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "west-mc-3",
+   "node": "west",
+   "field": "mc",
+   "value": 0.4,
+   "unit": "%",
+   "period": "2026",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "xyz-pl-prognozy-mfw-dla-polski",
+     "url": "https://xyz.pl/?p=261350",
+     "result": "potwierdzone",
+     "fragment": "roc.), Hiszpania (2,5 proc.), Włochy (0,8 proc.) i Francja (0,4 proc.). Na drugim końcu zestawienia znajdują się Irlandia i Rumunia, dla których MFW przewiduje ",
+     "sha256": "8ef8aef8b0bf3f60bf0301eea4f88bf14700b172c767c06899288cc3e51d5e60",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "ukraine-m-1",
+   "node": "ukraine",
+   "field": "m",
+   "value": 4.8,
+   "unit": "% PKB",
+   "period": "2026",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "src": "fundacja-pulaskiego-wydatki-obronne-2026",
+     "url": "https://pulaski.pl/wp-content/uploads/2026/07/KPBN_Monitor-Informacyjny-2-Lipiec2026_v2.pdf",
+     "result": "niedostępne",
+     "detail": "PDF/XLSX bez parsera"
+    }
+   ]
+  },
+  {
+   "id": "ukraine-mc-2",
+   "node": "ukraine",
+   "field": "mc",
+   "value": 201,
+   "unit": "mld zł",
+   "period": "2026",
+   "result": "niedostępne",
+   "evidence": [
+    {
+     "src": "fundacja-pulaskiego-wydatki-obronne-2026",
+     "url": "https://pulaski.pl/wp-content/uploads/2026/07/KPBN_Monitor-Informacyjny-2-Lipiec2026_v2.pdf",
+     "result": "niedostępne",
+     "detail": "PDF/XLSX bez parsera"
+    }
+   ]
+  },
+  {
+   "id": "usa-m-1",
+   "node": "usa",
+   "field": "m",
+   "value": 10,
+   "unit": "%",
+   "period": "2026-07-24",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "bank-pl-nowe-cla-usa",
+     "url": "https://bank.pl/?p=554635",
+     "result": "potwierdzone",
+     "fragment": "czna Szkoła Polskiego Sektora Bankowości Spółdzielczej 2027 10-11 marca 2027 r. Pozostało: 99 dni 11 godzin 1 minut Aktualności Konferencje Multimedia Bankowość",
+     "sha256": "a9e88e679a03ca4be23121c2fa92f80fedc152c18974642ae845faa73af0bc4e",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    },
+    {
+     "src": "xyz-pl-cla-usa-a-polscy-eksporterzy-pie",
+     "url": "https://xyz.pl/dzieje-sie/amerykanskie-cla-kontra-polscy-eksporterzy-skutki-sa-zroznicowane-3648",
+     "result": "potwierdzone",
+     "fragment": "redniego wpływu doświadczyło 14 proc. firm, a pośredniego – 10 proc . Z kolei 27 proc. odczuło osłabienie koniunktury na rynku unijnym wywołane wzrostem ameryka",
+     "sha256": "810ca40c0d13f7dfd26d99a58080068c690d4cf39bc554a99b9dabac9981ca44",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "china-m-1",
+   "node": "china",
+   "field": "m",
+   "value": "nr 1",
+   "unit": "miejsce",
+   "period": "2026-07",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "wiadomosci-handlowe-chiny-dostawca-nr-1",
+     "url": "https://www.wiadomoscihandlowe.pl/gospodarka-i-finanse/chiny-najwiekszym-dostawca-towarow-do-polski-deficyt-rosnie-2537961",
+     "result": "potwierdzone",
+     "fragment": "Chiny największym dostawcą towarów do Polski. Deficyt w handlu rośnie wiadomoscihandlowe.pl WSPÓŁPRACA NEWSLETTER Zaloguj się ",
+     "sha256": "1bd83a3f79d8c342db746b9e81b1988e19510621b69b696a4fee2a59421d3f10",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "ecb-posiedzenie-17-12",
+   "node": "bank",
+   "field": "soon",
+   "value": "termin",
+   "unit": "data",
+   "period": "2026-12-17",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-kalendarz-posiedzen",
+     "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+     "result": "potwierdzone",
+     "fragment": "il of the ECB: monetary policy meeting in Frankfurt (Day 1) 17/12/2026 Governing Council of the ECB: monetary policy meeting in Frankfurt (Day 2), followed by press conference 03/0",
+     "sha256": "ba39cb1189c0b1ae0428698ebab85f3d3b40b884b8295892ebd102e3f74b9c43",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "hicp-flash-1-12",
+   "node": "west",
+   "field": "soon",
+   "value": "termin",
+   "unit": "data",
+   "period": "2026-12-01",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-kalendarz-hicp",
+     "url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+     "result": "potwierdzone",
+     "fragment": "ly adjusted HICP (Dataset: HICP) Reference period: Oct-2026 01/12/2026 15:00 Euro area seasonally adjusted HICP flash estimate (Dataset: HICP) Reference period: Nov-2026 17/12/2026",
+     "sha256": "16ae7f1cc6f2ce4dc4034406d39931c27a196ea8bebc648c0fc4c46566f0fb97",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "hicp-final-17-12",
+   "node": "west",
+   "field": "soon",
+   "value": "termin",
+   "unit": "data",
+   "period": "2026-12-17",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-kalendarz-hicp",
+     "url": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html",
+     "result": "potwierdzone",
+     "fragment": "P flash estimate (Dataset: HICP) Reference period: Nov-2026 17/12/2026 12:00 Euro area seasonally adjusted HICP (Dataset: HICP) Reference period: Nov-2026 06/01/2027 15:00 Euro are",
+     "sha256": "16ae7f1cc6f2ce4dc4034406d39931c27a196ea8bebc648c0fc4c46566f0fb97",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "rpp-posiedzenie-1-2-12",
+   "node": "bank",
+   "field": "soon",
+   "value": "termin",
+   "unit": "data",
+   "period": "2026-12-02",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "infor-harmonogram-rpp-2026",
+     "url": "https://ksiegowosc.infor.pl/obrot-gospodarczy/finanse-i-inwestycje/7451398,harmonogram-posiedzen-rady-polityki-pienieznej-w-2026-roku.html",
+     "result": "potwierdzone",
+     "fragment": " październik 6-7 (wtorek-środa) listopad 3-4 (wtorek-środa) grudzień 1-2 (wtorek-środa) * posiedzenie jednodniowe niedecyzyjne Harmonogram publikacji opisów dyskusji z posiedzeń de",
+     "sha256": "0091ade421ac3130ab6f234b1d16ced250b1e434d46258d8f8bb42a58ccc9330",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-pkb",
+   "node": "pkb",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "eurostat-glossary-gdp",
+     "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Gross_domestic_product_(GDP)",
+     "result": "potwierdzone",
+     "fragment": "s page pdf Gross domestic product , abbreviated as GDP , is a basic measure of the overall size of a country's economy. As an aggregate measure of production, GDP is equal to the s",
+     "sha256": "50d136feb003ec80c75be9c8bc68d6a5b892d100391d87bd7fa3c653497f24e8",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-flash",
+   "node": "flash",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "eurostat-glossary-flash",
+     "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Flash_estimate",
+     "result": "potwierdzone",
+     "fragment": "lash estimate Glossary : Flash estimate Print this page pdf A flash estimate is an early estimate for an economic variable of interest over the most recent reference period and is ",
+     "sha256": "badbe334d78acc253c4a07f2a273a82ad74bc17424a14898e1198d2e932fcd65",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-fed",
+   "node": "fed",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "fed-o-fedzie",
+     "url": "https://www.federalreserve.gov/aboutthefed.htm",
+     "result": "potwierdzone",
+     "fragment": "overnors of the Federal Reserve System The Federal Reserve, the central bank of the United States, provides the nation with a safe, flexible, and stable monetary and financial syst",
+     "sha256": "0dfc77b4653fa8a0c0b9322ada605fa3b1b59c76164511b37490ca20d352a768",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-fomc",
+   "node": "fomc",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "fed-o-fomc",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomc.htm",
+     "result": "potwierdzone",
+     "fragment": "e Committee's assessment of the economy and policy options. The FOMC holds eight regularly scheduled meetings per year. At these meetings, the Committee reviews economic and financ",
+     "sha256": "34ce8db765c527fd78731ab649ef3a4a5dc47c68360545517abe823c7dc76488",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-ebc",
+   "node": "ebc",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-o-ebc",
+     "url": "https://www.ecb.europa.eu/ecb/html/index.en.html",
+     "result": "potwierdzone",
+     "fragment": "rrow money with confidence. We keep inflation under control The ECB is the central bank of the euro area, which comprises European Union countries that have the euro as their curre",
+     "sha256": "8b22d819e21557c144b92e764561b1e37923ad0675351b21a316e207e3c93c9b",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-edp",
+   "node": "edp",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "eurostat-glossary-edp",
+     "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Excessive_deficit_procedure_(EDP)",
+     "result": "potwierdzone",
+     "fragment": "d as EDP , is an action launched by the European Commission against any European Union (EU) Member State that exceeds the budgetary deficit ceiling imposed by the EU's Stability an",
+     "sha256": "5018bf559a250f900f55c4be3794f762c77e6633f83824220a3d920e35d21273",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "def-safe",
+   "node": "safe",
+   "field": "def",
+   "value": "definicja",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ec-safe",
+     "url": "https://defence-industry-space.ec.europa.eu/eu-defence-industry/safe-security-action-europe_en",
+     "result": "potwierdzone",
+     "fragment": "AFE) is the EU financial instrument providing long-maturity loans to Member States to support urgent and strategic investments in defence. SAFE helps Member States strengthen defen",
+     "sha256": "970fffde39ef8272f46c3011a1e81221f863c713197e1ba74f0e3cd3b67cb4f5",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "aff-ecb-loans",
+   "node": "bank",
+   "field": "soon",
+   "value": "mechanizm",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-transmisja",
+     "url": "https://www.ecb.europa.eu/mopo/intro/transmission/html/index.en.html",
+     "result": "potwierdzone",
+     "fragment": "eholds and firms. For example, everything else being equal, higher interest rates make it less attractive to take out loans for financing consumption or investment. In addition, co",
+     "sha256": "f3a45f0b770060ea3ed6751e447fe834e4e22238ada00a2714fa99641b59c2f5",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "aff-ecb-assets",
+   "node": "bank",
+   "field": "soon",
+   "value": "mechanizm",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-transmisja",
+     "url": "https://www.ecb.europa.eu/mopo/intro/transmission/html/index.en.html",
+     "result": "potwierdzone",
+     "fragment": "on market expectations triggered by monetary policy actions may lead to adjustments in asset prices (e.g. stock market prices) and the exchange rate. Changes in the exchange rate c",
+     "sha256": "f3a45f0b770060ea3ed6751e447fe834e4e22238ada00a2714fa99641b59c2f5",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "aff-fed-credit",
+   "node": "bank",
+   "field": "soon",
+   "value": "mechanizm",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "fed-cele-polityki",
+     "url": "https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm",
+     "result": "potwierdzone",
+     "fragment": "st necessary to describe the federal funds rate and explain how it helps determine the cost of short-term credit. On average, each day, U.S. consumers and businesses make noncash p",
+     "sha256": "56dbd4d0896cec1a218cbae8ee13725796d56db33d6cdc002e5d54cc3270e174",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "aff-ecb-prices",
+   "node": "west",
+   "field": "soon",
+   "value": "mechanizm",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "ecb-o-ebc",
+     "url": "https://www.ecb.europa.eu/ecb/html/index.en.html",
+     "result": "potwierdzone",
+     "fragment": "opean Union countries that have the euro as their currency. Our main task is to maintain price stability. So, whether you’re shopping, travelling or investing in your future, you c",
+     "sha256": "8b22d819e21557c144b92e764561b1e37923ad0675351b21a316e207e3c93c9b",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "aff-flash-model",
+   "node": "west",
+   "field": "soon",
+   "value": "mechanizm",
+   "unit": "tekst",
+   "period": "2026-11-25",
+   "result": "potwierdzone",
+   "evidence": [
+    {
+     "src": "eurostat-glossary-flash",
+     "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Flash_estimate",
+     "result": "potwierdzone",
+     "fragment": "le of interest over the most recent reference period and is normally calculated on the basis of a statistical or econometric model. The flash estimate should have a release date ap",
+     "sha256": "badbe334d78acc253c4a07f2a273a82ad74bc17424a14898e1198d2e932fcd65",
+     "fetched": "2026-11-30T12:00:22+00:00"
+    }
+   ]
+  }
+ ]
+}

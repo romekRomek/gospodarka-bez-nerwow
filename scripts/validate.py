@@ -262,7 +262,21 @@ def check_node_fields(D, r):
                             if sid not in src_ids:
                                 r.err(w, f'„soon.events[{k}].affects_src”: źródło „{sid}” nie ma wpisu w sources.json')
                     texts.append((f'soon.events[{k}].affects', aff if is_str(aff) else ''))
+                res = e.get('result')
+                if res is not None:
+                    if not is_str(res) or len(res) > LIM_AFFECTS:
+                        r.err(w, f'„soon.events[{k}].result” musi być tekstem do {LIM_AFFECTS} znaków')
+                    rsrc = e.get('result_src')
+                    if not (isinstance(rsrc, list) and rsrc and all(is_str(x) for x in rsrc)):
+                        r.err(w, f'„soon.events[{k}].result” wymaga „result_src” (niepusta lista id źródeł wyniku)')
+                    else:
+                        for sid in rsrc:
+                            if sid not in src_ids:
+                                r.err(w, f'„soon.events[{k}].result_src”: źródło „{sid}” nie ma wpisu w sources.json')
+                    texts.append((f'soon.events[{k}].result', res if is_str(res) else ''))
                 key = parse_when(e['when'], year)
+                if key is not None and key[0] == 1 and last_update and key[1] < last_update and res is None and re.search(r'\d\.\d', e['when']):
+                    r.warn(w, f'„soon.events[{k}]” ({e["when"]}) już minęło, a nie ma „result”: opisz, co pokazały dane, i sprawdź to ze źródłem')
                 if key is not None and key[0] == 1 and re.search(r'\d\.\d', e['when']) and ev_src is None:
                     r.warn(w, f'„soon.events[{k}]” ({e["when"]}) ma konkretną datę bez „src” (zasada 8: termin do sprawdzenia w źródle)')
                 if key is None:

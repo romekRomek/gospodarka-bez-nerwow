@@ -107,6 +107,12 @@ class Evaluate(unittest.TestCase):
         r, _ = verify_claims.evaluate({'value': 3.5, 'anchor': ''}, 'wzrost o 13,5% oraz 3,55')
         self.assertEqual(r, 'brak w tekście')
 
+    def test_wskaznik_zamiast_procentu(self):
+        # źródło podaje wskaźnik 110,1 (poprzedni okres = 100), a twierdzenie to +10,1%
+        c = {'value': 10.1, 'anchor': 'Paliwa i smary', 'index': True}
+        self.assertEqual(verify_claims.evaluate(c, 'Paliwa i smary do prywatnych środków transportu 110,1 92,4')[0], 'potwierdzone')
+        self.assertEqual(verify_claims.evaluate(dict(c, value=9.1), 'Paliwa i smary do prywatnych środków transportu 110,1 92,4')[0], 'rozbieżne')
+
     def test_duza_liczba_ze_spacja(self):
         self.assertEqual(verify_claims.evaluate({'value': 4171, 'anchor': 'WIG20'}, 'WIG20 zamknął się na 4 171 pkt')[0], 'potwierdzone')
 
@@ -119,7 +125,7 @@ class Evaluate(unittest.TestCase):
         self.assertTrue(any(e.get('detail') == 'HTTP 403' for r in rows for e in r['evidence']))
 
     def test_potwierdzone_przez_podstawiony_fetch(self):
-        page = '<html><body><script>x=1</script><p>Inflacja CPI w październiku wyniosła 3,5% r/r. Wrzesień 4,1%.</p></body></html>'
+        page = '<html><body><script>x=1</script><p>Inflacja CPI w listopadzie wyniosła 3,1% r/r. Październik 3,5%.</p></body></html>'
         rows = verify_claims.verify(DATA, fetcher=lambda u: (200, page, None), only='shop')
         res = {r['id']: r['result'] for r in rows}
         self.assertEqual(res['shop-m-1'], 'potwierdzone')

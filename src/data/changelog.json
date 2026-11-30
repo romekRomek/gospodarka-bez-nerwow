@@ -1,5 +1,56 @@
 [
  {
+  "label": "30.11.2026",
+  "summary": "Nowe odczyty GUS: inflacja CPI za listopad (szybki szacunek) i PKB za III kwartał (struktura). Odświeżone: Brent i WIG20.",
+  "changes": [
+   {
+    "id": "shop",
+    "m": true,
+    "t": "Inflacja CPI",
+    "from": "3,5% (październik)",
+    "to": "3,1% (listopad)",
+    "dir": "down",
+    "note": "Ceny spadły o 0,2% m/m. Szybki szacunek GUS jest wstępny i może ulec zmianie."
+   },
+   {
+    "id": "pump",
+    "m": true,
+    "t": "Ceny paliw r/r",
+    "from": "+21,7% (październik)",
+    "to": "+10,1% (listopad)",
+    "dir": "down",
+    "note": "W listopadzie paliwa potaniały o 7,6% m/m (w październiku o 9,7%)."
+   },
+   {
+    "id": "derrick",
+    "m": true,
+    "t": "Ropa Brent",
+    "from": "ok. 95 USD (26.11)",
+    "to": "ok. 91 USD (30.11)",
+    "dir": "down",
+    "note": "W listopadzie Brent tanieje o prawie 20% (Trading Economics); 114 USD było 27.10."
+   },
+   {
+    "id": "tree",
+    "m": true,
+    "t": "WIG20",
+    "from": "4 171 pkt (23.11)",
+    "to": "4 090 pkt (27.11)",
+    "dir": "down",
+    "note": "Zamknięcie o 1,9% niżej niż 23.11. Rekord to 4 320 pkt z 13.11."
+   },
+   {
+    "id": "sun",
+    "m": false,
+    "t": "PKB Polski, III kwartał",
+    "from": "+3,5% (szybki szacunek)",
+    "to": "+3,5% (wstępny szacunek)",
+    "dir": "flat",
+    "note": "GUS potwierdził odczyt. Krajowy popyt +3,2%, wydatki gospodarstw domowych +2,7%, inwestycje +8,3%."
+   }
+  ]
+ },
+ {
   "label": "26.11.2026",
   "summary": "Odświeżona cena ropy Brent (ok. 95 USD, 26.11). Pozostałe liczby mają przy sobie daty ostatniej aktualizacji.",
   "changes": [
