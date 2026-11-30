@@ -550,6 +550,12 @@ main{container:scr/inline-size}
 .v2 .calev .calmeta a{color:inherit}
 .v2 .calund{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
 .v2 .calempty{padding:var(--sp-4);color:var(--mut)}
+.v2 .calpast{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.v2 .calpast>summary{cursor:pointer;font:800 var(--t-lg)/var(--lh-heading) var(--head);letter-spacing:-.01em}
+.v2 .calpast .cal{margin-top:var(--sp-3)}
+.v2 .calev .calres{font-size:var(--t-sm);line-height:var(--lh-body)}
+.v2 .calev .calres b{color:var(--ink)}
+.v2 .calev .calnores{color:var(--mut)}
 
 /* stopka z odnośnikami (Footer) i okno „Słownik pojęć” (GlossaryDialog) */
 .sitefoot{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-1) var(--sp-5);padding:var(--sp-5) 0 var(--sp-4);border-top:1px solid var(--line)}

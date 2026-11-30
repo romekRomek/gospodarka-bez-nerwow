@@ -95,6 +95,9 @@ def evaluate(claim, text):
     """Czysta funkcja: (twierdzenie, tekst źródła) -> (wynik, fragment)."""
     text = _norm(text)
     low = text.lower()
+    if claim.get('index') and isinstance(claim.get('value'), (int, float)):
+        # wartość to zmiana w %, a źródło podaje wskaźnik cen/dynamikę (np. 110,1 przy 10,1% lub 104,1 przy 4,1%)
+        claim = dict(claim, value=round(100 + claim['value'], 6))
     vals = variants(claim.get('value'))
     pos = sorted({p for v in vals for p in _find(text, v)})
     anchor = _norm((claim.get('anchor') or '').strip())

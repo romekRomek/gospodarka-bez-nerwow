@@ -1,0 +1,8 @@
+{
+ "claim": "GUS, szybki szacunek CPI, listopad 2026: ogółem 103,1 (r/r), 99,8 (m/m); paliwa 110,1 i 92,4; energia 106,5; żywność 100,3",
+ "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,21,47.html",
+ "fetched": "2026-11-30T13:00:00Z",
+ "fragment": "Ceny towarów i usług konsumpcyjnych według szybkiego szacunku w listopadzie 2026 r. wzrosły o 3,1% (wskaźnik cen 103,1) w porównaniu z analogicznym miesiącem ub. roku, a w porównaniu z poprzednim miesiącem spadły o 0,2% (wskaźnik cen 99,8). WYSZCZEGÓLNIENIE 11 2026 11 2025=100 10 2026=100 OGÓŁEM 103,1 99,8 Żywność i napoje bezalkoholowe 100,3 100,5 Energia elektryczna, gaz i inne paliwa 106,5 100,6 Paliwa i smary do prywatnych środków transportu 110,1 92,4",
+ "sha256_page_text": "c0b9234c21344caf846a5981d940ee0a98850746cd16a87aa8e0d769857bd260",
+ "note": "Tablica 1 pochodzi z informacji sygnalnej GUS (PDF, 30.11.2026) podlinkowanej na stronie; tekst strony zawiera tylko wskaźnik ogółem."
+}

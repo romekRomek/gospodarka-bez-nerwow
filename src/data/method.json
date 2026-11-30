@@ -34,6 +34,15 @@
   "corrections_intro": "Gdy błąd trafił na stronę, poprawiamy go i zapisujemy tutaj, także drobny. Najnowsze są na górze.",
   "corrections": [
     {
+      "date": "30.11.2026",
+      "where": "PKB, III kwartał (struktura)",
+      "was": "W II kwartale inwestycje rosły o 8,4%.",
+      "is": "W II kwartale nakłady brutto na środki trwałe (inwestycje) rosły o 8,5%; 8,4% to wzrost akumulacji brutto (nakłady plus zapasy).",
+      "why": "Dwie różne miary zostały nazwane tak samo. GUS podaje obie w informacji sygnalnej z 30.11.2026.",
+      "l": "GUS: wstępny szacunek PKB w 3 kwartale 2026 r.",
+      "u": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-,3,97.html"
+    },
+    {
       "date": "26.11.2026",
       "where": "Mapa, trasa ropy",
       "was": "Linia trasy z Zatoki Perskiej do Gdańska przecinała ląd (m.in. półwysep Arabski w okolicy Omanu i Jemenu, Cieśnina Bab el-Mandeb, Dania) i urywała się na brzegu Bałtyku.",
