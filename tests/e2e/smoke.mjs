@@ -1,10 +1,14 @@
 // Test dymny: ładuje dist/index.html w prawdziwej przeglądarce i sprawdza podstawy.
 // Użycie: npm --prefix tests/e2e test   (opcje: --live-cdn, patrz docs/testing.md)
 // Kody wyjścia: 0 = wszystko przeszło, 1 = są błędy asercji, 2 = problem środowiska (brak przeglądarki, brak Chart.js).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   EnvError, EXIT_ENV, loadPlaywright, findBrowser, serveDist, requireDist, openPage, chartAvailable,
 } from './lib.mjs';
 
+const ANALYTICS_SITE = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../src/data/analytics.json'), 'utf8')).site || '';
 const WIDTHS = [360, 390, 768, 1280];
 const THEMES = ['light', 'dark'];
 // nawigacja: dolny pasek (telefon) albo górny (komputer); widoczny jest zawsze jeden z nich
@@ -235,6 +239,25 @@ async function runScenario(browser, base, width, theme, { functional }) {
     await page.keyboard.press('Escape');
     check(!(await page.evaluate(() => document.getElementById('gls').open)), 'Słownik: Escape zamyka okno');
 
+    // pomiary: bez kodu witryny nie ładują zewnętrznego skryptu, ale zdarzenia (tylko nazwy) trafiają do kolejki; źródła jako sama nazwa domeny
+    const an = await page.evaluate(() => {
+      const a = document.createElement('a');
+      a.href = 'https://stat.gov.pl/obszary-tematyczne/x'; a.textContent = 'x';
+      a.addEventListener('click', e => e.preventDefault());
+      document.body.appendChild(a); a.click(); a.remove();
+      const sc = document.querySelector('script[src*="zgo.at"]');
+      return { hasScript: !!sc, attr: sc ? sc.getAttribute('data-goatcounter') : '', fn: typeof window.gbTrack, q: window.__gbq.slice(), sent: (window.__gcsent || []).map(x => x.path) };
+    });
+    if (ANALYTICS_SITE) {
+      check(an.hasScript && an.attr === 'https://' + ANALYTICS_SITE + '.goatcounter.com/count' && an.fn === 'function', 'Pomiary: z kodem witryny ładuje się tylko skrypt GoatCounter z adresem konta właściciela', JSON.stringify({ attr: an.attr }));
+      check(an.sent.includes('zdarzenie/zakladka/emo') && an.sent.every(x => !/https?:|\?|=/.test(x)), 'Pomiary: zdarzenia trafiają do dostawcy jako same nazwy (bez adresów i parametrów)', an.sent.slice(0, 6).join(','));
+    } else {
+      check(!an.hasScript && an.fn === 'function', 'Pomiary: bez kodu witryny nie ładują zewnętrznego skryptu, funkcja zdarzeń istnieje');
+    }
+    check(an.q.includes('zakladka/emo') && an.q.includes('okno/slownik'), 'Pomiary: kliknięcia zakładek i okien trafiają do kolejki zdarzeń', an.q.slice(0, 8).join(','));
+    check(an.q.includes('zrodlo/stat.gov.pl') && an.q.every(x => !/https?:|\?|=/.test(x)), 'Pomiary: kliknięcie w źródło zapisuje tylko nazwę domeny, bez adresu i parametrów');
+    check((await page.locator('#privb').count()) === 1, 'Prywatność: stopka ma odnośnik „Prywatność”');
+
     // okno „Jak to sprawdzamy”: otwiera się, ma dziennik korekt ze źródłami, zamyka się Escape
     await page.click('#mthb');
     check(await page.evaluate(() => document.getElementById('mth').open), 'Jak to sprawdzamy: okno się otwiera');
@@ -416,6 +439,14 @@ async function runScenario(browser, base, width, theme, { functional }) {
       check(await modalIsOpen(page), 'Okno: otwarte przed próbą zamknięcia poza nim');
       await page.mouse.click(3, 3);
       check(!(await modalIsOpen(page)), 'Okno szczegółów: kliknięcie poza oknem (w tło) zamyka je');
+      // wyłączenie pomiarów przez #nietrack: po przeładowaniu kolejka zdarzeń pozostaje pusta, a ustawienie jest zapamiętane
+      await page.goto(page.url().split('#')[0] + '#nietrack');
+      await page.reload();
+      await page.waitForTimeout(300);
+      await page.click(TABS[1].btn);
+      const off = await page.evaluate(() => ({ q: window.__gbq.length, flag: localStorage.getItem('gbn-notrack') }));
+      check(off.q === 0 && off.flag === '1', 'Pomiary: „#nietrack” wyłącza zbieranie zdarzeń i jest zapamiętane', JSON.stringify(off));
+      await page.evaluate(() => localStorage.removeItem('gbn-notrack'));
     }
 
     // konsola i wyjątki przez cały scenariusz
