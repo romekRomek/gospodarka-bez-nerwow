@@ -62,6 +62,8 @@ Poziomy: **P** = Podstawy (zawsze), **W** = Więcej (tylko przy poziomie 2 albo 
 | `StepChips` (`.schips`) | Kroki jako poziomy pasek | Aktywny krok ma `aria-current` i jest przewijany do widoku. |
 | `TourControls` (`.tour`) | „Oprowadź mnie”, „Prześledź łańcuch” | Respektuje `prefers-reduced-motion`. |
 
+**Mapa: dwie warstwy i tryb lekki (D29–D33).** SVG jest podzielony na statyczną podstawę (morze, kontynenty, powiększenie Polski, podpisy; `aria-hidden`) i nakładkę (węzły, zależności, trasa, animacje); kontener `.mapstack` i obie warstwy mają **ten sam rozmiar i położenie** (na wąskich ekranach `min-width:720px`, test to sprawdza). **Tryb lekki** (Safari, małe i dotykowe ekrany, `prefers-reduced-motion`): bez filtrów SVG **i CSS** (`feTurbulence`, `drop-shadow`), bez nieskończonych animacji i statków; zaznaczony węzeł i powiązane mają obrys w kolorze akcentu. Klik w puste miejsce mapy lub Esc odznacza węzeł (`deselect()` w `32-deps.js`); na telefonie mapa startuje przewinięta do prawej. Wszystkie okna zamykają się dotknięciem poza nimi (`closeOnOutside` w `00-core.js`).
+
 ## Elementy wspólne
 
 `Card` (`.card`), `Chip` (`.chip`), `Tag` (`.tag`), `Btn` (`.btn`, warianty: główny, zwykły, ghost), `Hook` (`.hook`), `SourceLink`, `Expander` („Źródła i metodologia”, miejsce na poziom Szczegóły).
@@ -87,7 +89,8 @@ Każdy komponent z danymi ma: **pusty** (brak danych: nazwany powód i co zrobi�
 | `01-ui.js` | pomocniki v2: `h()`, poziom treści (localStorage w try/catch), `Delta`, `WhoBlock`, `WatchNote`, `ConfidenceMeter`, `SoonBlock`, `LimitsBlock`, `AlsoBlock` |
 | `03-glossary.js` | `GlossaryTerm`: skróty z `terms.json`, okienko definicji (A5) |
 | `04-start.js` | ekran Start: `StatTile`, `HeadlineOfDay`, `FrameCard`, `TechniqueCard`, `ChangeSummary` (dane: `start.json`) |
-| `10-map.js` | mapa: węzły na mapie świata, podpis Polski |
+| `10-map.js` | mapa: dwie warstwy (statyczna podstawa i nakładka z węzłami, `.mapstack`), tryb lekki (`svg.map.lite`), węzły na mapie świata, podpis Polski |
+| `99-analytics.js` | pomiary (GoatCounter, bez cookies, DNT i `#nietrack`); brak elementów wizualnych, opis w `docs/analytics.md` |
 | `20-steps-list.js` | lista kroków pod mapą |
 | `30-node-panel.js` | panel węzła na stronie: `show()`, nawigacja, odtwarzanie |
 | `40-charts.js` | wykresy (Chart.js): `mdChart`, wtyczka etykiet, tabela danych wykresu |

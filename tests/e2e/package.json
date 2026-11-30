@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node smoke.mjs",
     "shots": "node shots.mjs",
-    "perf": "node perf-webkit.mjs"
+    "perf": "node perf-webkit.mjs",
+    "perf-tab": "node perf-tab.mjs",
+    "prod": "node prod-check.mjs"
   },
   "devDependencies": {
     "chart.js": "4.4.1",

@@ -1,6 +1,6 @@
 # Plan: samorozwijająca się „Gospodarka bez nerwów"
 
-Status (24.11.2026): **faza U (UX/UI) zamknięta**, kolejny krok to faza 0 (fundament). Decyzje: [`decisions.md`](decisions.md). Pakiet designu: [`design/README.md`](design/README.md). Zasada nadrzędna: **agenci proponują, bramki sprawdzają, człowiek scala.**
+Status (30.11.2026): plan wyjściowy z 24.11.2026 jest historyczny; **aktualny stan, priorytety i decyzje do podjęcia są w [`roadmap.md`](roadmap.md)**, a podjęte decyzje w [`decisions.md`](decisions.md) (D1–D35). Zrobione od tamtej pory: fundament (bramki, rejestr źródeł, agenci), faza A (Jak to sprawdzamy, kalendarz, słownik), zależności na mapie, cykl aktualizacji danych (ręczny), wydajność mapy w Safari, pomiary (GoatCounter). Poniżej status z 24.11.2026: faza U (UX/UI) zamknięta, kolejny krok to faza 0 (fundament). Decyzje: [`decisions.md`](decisions.md). Pakiet designu: [`design/README.md`](design/README.md). Zasada nadrzędna: **agenci proponują, bramki sprawdzają, człowiek scala.**
 
 ## 1. Decyzje wyjściowe
 
